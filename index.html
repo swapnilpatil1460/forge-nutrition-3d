@@ -1,1644 +1,1922 @@
 <!DOCTYPE html>
-<html lang="mr" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Protein Company | Proof over promises. | Gargoti, Kolhapur</title>
-  <meta name="description" content="The Protein Company Gargoti - 100% Authentic Sports Nutrition, Whey Protein Isolate, Creatine & Stacks. Lab-tested, official importer certified, cheaper than online!">
-
-  <!-- Google Fonts: Plus Jakarta Sans, Syne, Playfair Display (for editorial italic accent), Noto Sans Devanagari -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['Syne', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
-            serif: ['"Playfair Display"', 'serif'],
-            marathi: ['"Noto Sans Devanagari"', 'sans-serif'],
-          },
-          colors: {
-            brandDark: '#111827',
-            brandCream: '#F9F8F6',
-            brandCard: '#FFFFFF',
-            brandRed: '#E11D48',
-            brandRedHover: '#BE123C',
-            accentGreen: '#16A34A',
-            oliveBar: '#26382B',
-            softBorder: '#E5E7EB',
-          }
-        }
-      }
-    }
-  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff5a00'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-weight='900' font-size='16' text-anchor='middle' fill='%23ffffff'%3EP%3C/text%3E%3C/svg%3E" />
+  <title>The Protein Company | Gargoti, Kolhapur · High-Energy 3D Storefront</title>
+  <meta name="description" content="The Protein Company Gargoti (Kolhapur) — 100% authentic global Whey Protein, 7g BCAAs, Creapure Creatine, Pre-Workout & Multivitamins. Official importer certified, cheaper than online." />
+  <script src="./assets/three.min.js"></script>
 
   <style>
-    body {
-      background-color: #FFFFFF;
-      color: #111827;
-      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-dark: #07080c;
+      --bg-surface: #11131a;
+      --text-main: #ffffff;
+      --text-muted: #a1a1aa;
+      --amber: #f59e0b;
+      --gold: #fbbf24;
+      --orange: #ff5a00;
+      --rose: #e11d48;
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --font-display: Impact, 'Arial Narrow Bold', 'Segoe UI', system-ui, sans-serif;
+      --font-sans: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      --font-mono: Consolas, ui-monospace, monospace;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-sans);
       overflow-x: hidden;
     }
-    
-    /* Smooth Scrollbar */
-    ::-webkit-scrollbar {
-      width: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F9F8F6;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Red Accent Button Hover Glow */
-    .btn-red-cta {
-      background-color: #E11D48;
-      color: #FFFFFF;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    .display { font-family: var(--font-display); letter-spacing: 0.015em; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; }
+    ::-webkit-scrollbar-track { background: #07080c; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+
+    /* Fixed Chrome Stack: Announcement + Floating Glass Nav (Never overlaps on mobile) */
+    #topChrome {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 95;
+      pointer-events: none;
     }
-    .btn-red-cta:hover {
-      background-color: #BE123C;
-      box-shadow: 0 10px 25px -5px rgba(225, 29, 72, 0.35);
+    #topChrome > * { pointer-events: auto; }
+
+    #topNoticeBar {
+      background: linear-gradient(90deg, #171a14 0%, #26382b 50%, #171a14 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 14px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #fef3c7;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .countdown-badge {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+      font-weight: 800;
+    }
+
+    /* Floating Glass Header */
+    #topNav {
+      margin: 10px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: margin 0.25s ease;
+    }
+    #topChrome.scrolled #topNoticeBar { display: none; }
+    #topChrome.scrolled #topNav { margin-top: 12px; }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 14px 7px 8px;
+      border-radius: 999px;
+      background: rgba(10, 11, 16, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      color: #ffffff;
+      transition: all 0.25s ease;
+    }
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(10, 11, 16, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      transition: all 0.25s ease;
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-pill-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      background: rgba(10, 11, 16, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e4e4e7;
+      backdrop-filter: blur(12px);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-pill-btn:hover { border-color: #fbbf24; color: #fde68a; }
+    .nav-pill-wa {
+      background: linear-gradient(90deg, #10b981, #059669);
+      border-color: transparent;
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+    }
+    .nav-pill-wa:hover { filter: brightness(1.08); color: #ffffff; }
+
+    #topNav.light-ui .brand-pill,
+    #topNav.light-ui .nav-tabs,
+    #topNav.light-ui .nav-pill-btn:not(.nav-pill-wa) {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(15, 23, 42, 0.14);
+      color: #09090b;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    #topNav.light-ui .nav-tab { color: rgba(9, 9, 11, 0.65); }
+
+    .logo-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #e11d48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 16px;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.45);
+    }
+    .nav-tab {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 7px 12px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.72);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-tab:hover { color: #ffffff; }
+    .nav-tab.active {
+      background: linear-gradient(90deg, #ff5a00, #e11d48);
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.4);
+    }
+
+    /* Fixed Three.js 3D Supplement Canvas (above scene backgrounds, cleanly behind copy/cards) */
+    #threeCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 15;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    section, #products, #verify, #store-info {
+      scroll-margin-top: 96px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 30;
+    }
+
+    /* Curved Label 3D Jar Unit */
+    .jar-unit {
+      position: relative;
+      display: inline-block;
+      transform-style: preserve-3d;
+    }
+    .jar-unit img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .jar-label {
+      position: absolute;
+      left: 11%;
+      right: 11%;
+      top: 34%;
+      height: 44%;
+      border-radius: 12px / 22px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -10px 24px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+    .jar-label::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(0,0,0,0.45) 0%, rgba(255,255,255,0.22) 26%, rgba(255,255,255,0.02) 48%, rgba(0,0,0,0.58) 100%);
+      pointer-events: none;
+    }
+
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 88%);
+      pointer-events: none;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: none;
+      background: linear-gradient(90deg, #ff5a00, #e11d48);
+      color: #ffffff;
+      box-shadow: 0 10px 28px rgba(225, 29, 72, 0.42);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .btn-primary:active { transform: translateY(0) scale(0.97); }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid rgba(16, 185, 129, 0.6);
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      transition: all 0.2s ease;
+    }
+    .btn-whatsapp:hover {
+      background: #10b981;
+      color: #052e16;
       transform: translateY(-2px);
     }
-    .btn-red-cta:active {
-      transform: translateY(0px) scale(0.98);
+
+    /* ================= ACT 1: EXPLODING WHEY HERO ================= */
+    #act1 {
+      position: relative;
+      min-height: 94vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #07080c;
+      padding: 110px 0 70px;
+    }
+    #act1HeroImg {
+      position: absolute;
+      inset: -4%;
+      width: 108%;
+      height: 108%;
+      object-fit: cover;
+      object-position: 64% center;
+      filter: contrast(1.08) saturate(1.16);
+      transform: translateX(6%);
+      will-change: transform;
+      pointer-events: none;
+    }
+    #act1Scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(7,8,12,0.95) 0%, rgba(7,8,12,0.82) 38%, rgba(7,8,12,0.28) 68%, rgba(7,8,12,0.72) 100%);
+      pointer-events: none;
+    }
+    .act1-copy {
+      position: relative;
+      z-index: 50;
+      max-width: 560px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      margin-bottom: 18px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #fde68a;
+      letter-spacing: 0.14em;
+    }
+    .dot-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 10px #f59e0b;
+    }
+    .hero-h1 {
+      font-size: clamp(54px, 7vw, 88px);
+      line-height: 0.94;
+      text-transform: uppercase;
+      text-shadow: 0 14px 36px rgba(0, 0, 0, 0.85);
+    }
+    .gradient-fire {
+      background: linear-gradient(90deg, #fbbf24, #ff5a00, #f43f5e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      margin-top: 16px;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #e4e4e7;
+      max-width: 470px;
+    }
+    .stat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .stat-chip {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 10px;
+      letter-spacing: 0.06em;
     }
 
-    /* Clean Card Hover Lift */
+    /* ================= ACT 2: PRO STACK QUARTET ================= */
+    #act2 {
+      position: relative;
+      padding: 96px 0 88px;
+      background: radial-gradient(circle at 60% 45%, #2a0c14 0%, #10121a 52%, #07080c 100%);
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    #act2ShockCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .bg-watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4vw;
+      font-size: clamp(64px, 11vw, 148px);
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.055);
+      pointer-events: none;
+      z-index: 1;
+      user-select: none;
+    }
+    .act2-grid {
+      position: relative;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+    #act2Stage {
+      position: relative;
+      min-height: 390px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+    .stack-card {
+      background: rgba(15, 17, 25, 0.86);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 24px;
+      padding: 28px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    /* ================= ACT 3: 4-ELEMENT LAB MATRIX ================= */
+    #act3 {
+      position: relative;
+      background: #08090e;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .act3-track {
+      position: relative;
+      min-height: 270vh;
+    }
+    .act3-sticky {
+      position: sticky;
+      top: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding: 84px 0 40px;
+    }
+    #act3Aura {
+      position: absolute;
+      inset: 0;
+      transition: background 0.35s ease;
+      pointer-events: none;
+    }
+    .act3-layout {
+      position: relative;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 42px;
+      align-items: center;
+    }
+    .matrix-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 22px;
+      max-width: 470px;
+    }
+    .matrix-step-pill {
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 11.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: rgba(255, 255, 255, 0.65);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+    .matrix-step-pill:hover { border-color: rgba(255, 255, 255, 0.35); color: #ffffff; }
+    .matrix-step-pill.on {
+      border-color: var(--accent-col, #f59e0b);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(245, 158, 11, 0.24);
+    }
+    #act3VisualBox {
+      position: relative;
+      height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+    .m-vis-state {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    /* ================= ACT 4: BRIGHT KINETIC BRANDS ARENA ================= */
+    #act4 {
+      position: relative;
+      background: radial-gradient(circle at 50% 15%, #ffffff 0%, #f1f5f9 60%, #e2e8f0 100%);
+      color: #09090b;
+      padding: 96px 0 96px;
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .act4-watermark {
+      text-align: center;
+      font-size: clamp(34px, 7vw, 96px);
+      font-weight: 900;
+      color: rgba(15, 23, 42, 0.055);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      pointer-events: none;
+      margin-bottom: -18px;
+    }
+    .act4-trio {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 26px auto 44px;
+      max-width: 680px;
+      perspective: 1000px;
+      transform-style: preserve-3d;
+    }
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .brand-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+    }
+    .brand-card:hover, .brand-card.active {
+      border-color: #e11d48;
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(225, 29, 72, 0.14);
+      background: #ffffff;
+    }
+
+    .catalog-controls {
+      margin-top: 44px;
+      padding: 18px 0;
+      border-top: 1px solid rgba(15, 23, 42, 0.1);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cat-pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 11.5px;
+      font-weight: 800;
+      transition: all 0.18s ease;
+    }
+    .cat-pill:hover { border-color: #09090b; color: #09090b; }
+    .cat-pill.active {
+      background: #09090b;
+      border-color: #09090b;
+      color: #ffffff;
+    }
+    .search-input {
+      min-width: 240px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #09090b;
+      font-size: 12.5px;
+      outline: none;
+    }
+    .search-input:focus { border-color: #e11d48; }
+
+    .products-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
     .product-card {
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      transform-style: preserve-3d;
     }
     .product-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.08);
-      border-color: #CBD5E1;
+      box-shadow: 0 22px 44px rgba(15, 23, 42, 0.11);
+      border-color: rgba(225, 29, 72, 0.38);
+    }
+    .product-img-wrap {
+      height: 175px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 12px;
+      margin: 12px 0;
+    }
+    .product-img-wrap img {
+      max-height: 150px;
+      max-width: 100%;
+      object-fit: contain;
+    }
+    .btn-order-card {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: none;
+      background: #09090b;
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease;
+    }
+    .btn-order-card:hover { background: #16a34a; }
+    .btn-order-card.soldout {
+      background: #e2e8f0;
+      color: #64748b;
+      cursor: not-allowed;
     }
 
-    /* Category Pill Active State */
-    .cat-pill.active {
-      background-color: #111827;
-      color: #FFFFFF;
-      border-color: #111827;
+    /* ================= ACT 5: GARGOTI AUTHENTICITY VAULT & TOOLS ================= */
+    #act5 {
+      position: relative;
+      background: radial-gradient(circle at 75% 35%, #161822 0%, #07080c 72%);
+      padding: 96px 0 60px;
+      color: #ffffff;
+      overflow: hidden;
+    }
+    .vault-grid {
+      position: relative;
+      z-index: 12;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .bento-wrap {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .bento-card {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+      position: relative;
+      background: #0e1017;
+    }
+    .tools-grid {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      position: relative;
+      z-index: 12;
+    }
+    .glass-panel {
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(17, 19, 26, 0.85);
+      padding: 28px;
+    }
+    .store-card {
+      margin-top: 32px;
+      border-radius: 24px;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      background: linear-gradient(135deg, #12151e, #090a0e);
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+      z-index: 12;
     }
 
-    /* Subtle Animated Pulse Dot */
-    @keyframes pulseRing {
-      0% { transform: scale(0.95); opacity: 0.8; }
-      50% { transform: scale(1.3); opacity: 0.2; }
-      100% { transform: scale(0.95); opacity: 0.8; }
+    footer {
+      position: relative;
+      z-index: 50;
+      background: #050609;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 48px 0 34px;
+      color: #a1a1aa;
+      font-size: 12px;
     }
-    .pulse-ring {
-      animation: pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    .footer-watermark {
+      text-align: center;
+      font-size: clamp(32px, 7.5vw, 108px);
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.06);
+      letter-spacing: -0.02em;
+      padding: 28px 0;
+      user-select: none;
+    }
+
+    /* Floating WhatsApp FAB */
+    .wa-fab {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 92;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #10b981;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.45);
+      transition: transform 0.2s ease;
+    }
+    .wa-fab:hover { transform: scale(1.07); }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    #sealSpinSvg {
+      transform-origin: 60px 60px;
+      animation: slowSpin 18s linear infinite;
+    }
+
+    /* Mobile / Tablet Responsiveness */
+    @media (max-width: 980px) {
+      .nav-tabs { display: none; }
+      #topNav { margin: 10px 14px 0; }
+      .act2-grid, .act3-layout, .vault-grid, .tools-grid {
+        grid-template-columns: 1fr;
+      }
+      .act3-track { min-height: auto; }
+      .act3-sticky { position: relative; min-height: auto; padding: 64px 0; }
+      #act3VisualBox { height: 340px; }
+      .brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      #act1 { min-height: 82vh; padding-top: 118px; }
+      #act1HeroImg { transform: none; object-position: 60% center; opacity: 0.72; }
+      .nav-pill-btn.hide-xs { display: none; }
+      .products-grid { grid-template-columns: 1fr; }
+      .bento-wrap { grid-template-columns: 1fr; }
+      .seal-float { display: none; }
+      .act4-trio { transform: scale(0.84); margin: 14px auto 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      #sealSpinSvg { animation: none; }
+      #threeCanvas { display: none; }
     }
   </style>
 </head>
-<body class="selection:bg-brandRed selection:text-white">
+<body>
 
-  <!-- ================= 1. TOP URGENCY COUNTDOWN BAR (RUN STYLE) ================= -->
-  <div id="topAnnouncementBar" class="bg-oliveBar text-white text-xs font-bold py-2.5 px-4 text-center tracking-wide flex flex-wrap items-center justify-center gap-2 sm:gap-4 relative z-50">
-    <div class="flex items-center gap-2">
-      <span class="inline-block text-amber-300">↓</span>
-      <span id="topNoticeText" class="uppercase tracking-wider font-extrabold text-[11px] sm:text-xs">
-        PRICE DROP · UP TO 40% OFF STOREWIDE · BUY 2 OR MORE, GET EXTRA 10% OFF
-      </span>
+  <div id="topChrome">
+    <!-- Top Live Offer & Countdown Strip -->
+    <div id="topNoticeBar">
+      <span id="topNoticeText">↓ PRICE DROP · UP TO 40% OFF STOREWIDE · ON, MUSCLETECH, C4, XTEND &amp; GNC IN STOCK · ENDS TONIGHT!</span>
+      <span class="mono countdown-badge" id="countdownTimer">06h 46m 35s</span>
     </div>
-    <div class="flex items-center gap-1.5 bg-black/30 px-2.5 py-0.5 rounded-full border border-white/10 text-[11px] font-mono">
-      <span class="text-zinc-300 font-sans font-medium text-[10px] uppercase">ENDS TONIGHT:</span>
-      <span id="countdownTimer" class="text-amber-300 font-bold tracking-wider">06h 46m 35s</span>
-    </div>
-  </div>
 
-  <!-- ================= 2. MAIN HEADER & E-COMMERCE NAVIGATION ================= -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-softBorder">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      
-      <!-- Brand Logo (The Protein Company - Stylized P with Dumbbell Cutout) -->
-      <a href="#home" class="flex items-center gap-3 shrink-0 group">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-zinc-900 to-black flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
-          <!-- Stylized P with dumbbell motif (Matching Store Wall Logo) -->
-          <svg class="w-7 h-7 text-brandRed" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M6 3h7a5 5 0 0 1 5 5c0 2.4-1.7 4.4-4 4.9V13a1 1 0 0 1-1 1h-1v7a1 1 0 0 1-2 0v-7H9a1 1 0 0 1-1-1v-0.1A5.002 5.002 0 0 1 6 8V4a1 1 0 0 1 1-1h-1zm3 8h4a3 3 0 0 0 0-6H9v6z"/>
-          </svg>
-        </div>
+    <!-- Floating Glass Nav -->
+    <header id="topNav">
+      <a href="#act1" class="brand-pill">
+        <div class="logo-badge">P</div>
         <div>
-          <div class="flex items-center gap-1.5 leading-none">
-            <span class="font-display font-black text-xl sm:text-2xl tracking-tighter text-black">THE PROTEIN COMPANY</span>
-          </div>
-          <div class="text-[10px] font-semibold text-zinc-500 font-marathi flex items-center gap-1 mt-0.5">
-            <span class="text-brandRed font-bold">GARGOTI STORE</span>
-            <span>• कोल्हापूर (Open 9 AM - 9 PM)</span>
-          </div>
+          <div class="display" style="font-size:13px;font-weight:800;line-height:1;">THE PROTEIN COMPANY</div>
+          <div class="mono" style="font-size:9px;opacity:0.72;margin-top:2px;">GARGOTI · 100% AUTHENTIC</div>
         </div>
       </a>
 
-      <!-- Desktop Search Bar (Center-Left) -->
-      <div class="hidden lg:flex items-center flex-1 max-w-sm mx-6">
-        <div class="relative w-full">
-          <input type="text" 
-                 id="productSearchInput"
-                 onkeyup="handleSearch(this.value)"
-                 placeholder="Search for supplements, whey, creatine..." 
-                 class="w-full bg-zinc-100/80 border border-zinc-200/80 rounded-full pl-10 pr-4 py-2 text-xs focus:bg-white focus:border-zinc-400 focus:outline-none transition-all placeholder:text-zinc-400">
-          <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-          </svg>
-        </div>
-      </div>
-
-      <!-- Navigation Links (Center-Right) -->
-      <nav class="hidden md:flex items-center gap-5 text-xs font-bold text-zinc-700 tracking-wide uppercase">
-        <a href="#products" class="hover:text-brandRed transition-colors">Shop ⌄</a>
-        <a href="#products" class="hover:text-brandRed transition-colors">Combo Stacks</a>
-        <a href="#verify" class="hover:text-brandRed transition-colors flex items-center gap-1">
-          <span>Verify Batch</span>
-          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-ping"></span>
-        </a>
-        <a href="#store-info" class="hover:text-brandRed transition-colors">Store & Contact</a>
-        <a href="./admin.html" target="_blank" class="px-2.5 py-1 rounded-full bg-zinc-100 hover:bg-brandRed hover:text-white transition-all flex items-center gap-1 text-[11px] font-bold text-zinc-700">
-          <span>🔐</span>
-          <span>Owner Portal</span>
-        </a>
+      <nav class="nav-tabs" aria-label="Primary sections">
+        <a href="#act1" class="nav-tab active" data-sec="act1">⚡ Power Hero</a>
+        <a href="#act2" class="nav-tab" data-sec="act2">🔥 Pro Stack</a>
+        <a href="#act3" class="nav-tab" data-sec="act3">🧬 4-Element Lab</a>
+        <a href="#act4" class="nav-tab" data-sec="act4">🛒 Brands Arena</a>
+        <a href="#act5" class="nav-tab" data-sec="act5">🛡️ Gargoti Vault</a>
       </nav>
 
-      <!-- Action Utility Icons (Right) -->
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <!-- Steal Deal Pill -->
-        <a href="#products" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-brandRed text-[11px] font-bold hover:bg-rose-100 transition-colors">
-          <span class="text-sm">🎁</span>
-          <span>Steal Deal</span>
-          <span class="w-2 h-2 rounded-full bg-brandRed animate-pulse"></span>
-        </a>
-
-        <!-- WhatsApp Quick Inquire Button -->
-        <a href="https://wa.me/919876543210?text=Namaskar%20The%20Protein%20Company,%20mala%20protein%20offer%20baddal%20mahiti%20havi%20aahe." 
-           target="_blank"
-           class="btn-red-cta inline-flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs font-bold shadow-sm">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.861.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086.159.058 1.011.477 1.184.564.173.086.289.13.332.202.043.072.043.419-.101.824z"/></svg>
-          <span class="hidden sm:inline">WhatsApp Order</span>
-          <span class="sm:hidden">Order</span>
+      <div class="nav-actions">
+        <a href="./admin.html" class="nav-pill-btn hide-xs">🔐 Owner</a>
+        <a id="navWhatsappBtn" href="https://wa.me/919876543210?text=Namaskar%20The%20Protein%20Company%20Gargoti%2C%20mala%20current%20offer%20price%20havi%20aahe." target="_blank" rel="noopener noreferrer" class="nav-pill-btn nav-pill-wa">
+          WhatsApp 💬
         </a>
       </div>
-
-    </div>
-  </header>
-
-  <!-- ================= 3. CATEGORY PILL TABS BAR (RUN STYLE) ================= -->
-  <div class="bg-white border-b border-softBorder py-3 overflow-x-auto no-scrollbar sticky top-20 z-30 shadow-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-2 sm:gap-3 text-xs font-bold text-zinc-600 whitespace-nowrap">
-      
-      <button onclick="filterCategory('all', this)" class="cat-pill active px-4 py-2 rounded-full border border-zinc-200 hover:border-zinc-900 transition-all flex items-center gap-2">
-        <span>✨ All Products (सर्व)</span>
-      </button>
-
-      <button onclick="filterCategory('protein', this)" class="cat-pill px-4 py-2 rounded-full border border-zinc-200 bg-white hover:border-zinc-900 transition-all flex items-center gap-2">
-        <span>🥛 Whey Protein (ON, MuscleTech, GNC)</span>
-      </button>
-
-      <button onclick="filterCategory('preworkout', this)" class="cat-pill px-4 py-2 rounded-full border border-zinc-200 bg-white hover:border-zinc-900 transition-all flex items-center gap-2">
-        <span>⚡ Pre-Workout (Cellucor C4)</span>
-        <span class="text-[9px] bg-amber-500 text-white px-1.5 py-0.2 rounded-full uppercase">Pump</span>
-      </button>
-
-      <button onclick="filterCategory('bcaa', this)" class="cat-pill px-4 py-2 rounded-full border border-zinc-200 bg-white hover:border-zinc-900 transition-all flex items-center gap-2">
-        <span>💧 BCAAs & Recovery (XTEND 7G)</span>
-      </button>
-
-      <button onclick="filterCategory('strength', this)" class="cat-pill px-4 py-2 rounded-full border border-zinc-200 bg-white hover:border-zinc-900 transition-all flex items-center gap-2">
-        <span>💥 Creatine & Strength</span>
-      </button>
-
-      <button onclick="filterCategory('stack', this)" class="cat-pill px-4 py-2 rounded-full border border-zinc-200 bg-white hover:border-zinc-900 transition-all flex items-center gap-2">
-        <span>🎁 Combo Stacks</span>
-        <span class="text-[9px] bg-rose-500 text-white px-1.5 py-0.2 rounded-full uppercase">Free Shaker</span>
-      </button>
-
-      <button onclick="filterCategory('snacks', this)" class="cat-pill px-4 py-2 rounded-full border border-zinc-200 bg-white hover:border-zinc-900 transition-all flex items-center gap-2">
-        <span>🥜 Peanut Butter (Pintola Natural)</span>
-      </button>
-
-      <a href="#brands" class="px-4 py-2 rounded-full border border-zinc-900 bg-zinc-900 text-white hover:bg-zinc-800 transition-all flex items-center gap-2">
-        <span>🏷️ View 12+ Official Brands ➔</span>
-      </a>
-
-    </div>
+    </header>
   </div>
 
-  <!-- ================= 4. MAIN HERO SECTION (PROOF OVER PROMISES) ================= -->
-  <section id="home" class="py-6 sm:py-8 bg-brandCream/60">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Sleek Rounded Hero Card Container (Inspired by RUN Image 2) -->
-      <div class="relative rounded-3xl overflow-hidden border border-zinc-200/90 shadow-sm bg-gradient-to-r from-[#FFF5F2] via-[#FFF9F6] to-[#F1F9F6] p-6 sm:p-10 lg:p-14">
-        
-        <!-- Subtle Glow Backdrops -->
-        <div class="absolute -top-24 -left-24 w-96 h-96 bg-rose-300/20 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-24 -right-24 w-96 h-96 bg-emerald-300/20 rounded-full blur-3xl pointer-events-none"></div>
+  <!-- Real-Time Three.js 3D Capsules, Crystals, BCAA Orbs & Dumbbells -->
+  <canvas id="threeCanvas" aria-hidden="true"></canvas>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
-          
-          <!-- Left Column (Copy & Editorial Headline) (6 cols) -->
-          <div class="lg:col-span-6 space-y-6 text-left">
-            
-            <!-- Upper Tagline -->
-            <div class="flex items-center gap-2.5">
-              <span class="h-px w-8 bg-zinc-400"></span>
-              <span class="text-[11px] sm:text-xs font-black tracking-widest text-zinc-500 uppercase">
-                MADE IN GMP-CERTIFIED LABS · 100% GENUINE
-              </span>
-              <span class="h-px w-8 bg-zinc-400"></span>
+  <!-- ================= ACT 1: EXPLODING WHEY HERO ================= -->
+  <section id="act1">
+    <img id="act1HeroImg" src="./assets/tpc_energy_whey_explosion.jpg" alt="Exploding Whey Isolate Splash">
+    <div id="act1Scrim"></div>
+
+    <div class="container">
+      <div class="act1-copy">
+        <div class="hero-eyebrow mono">
+          <span class="dot-pulse"></span>
+          <span id="heroOfferTag">HIGH-OUTPUT NUTRITION · GARGOTI, KOLHAPUR</span>
+        </div>
+
+        <h1 class="display hero-h1">
+          FUEL THE<br>
+          <span class="gradient-fire">GRIND.</span>
+        </h1>
+
+        <p class="hero-sub">
+          100% authentic global Whey Protein, 7g BCAAs, Creapure®, Pre-Workout &amp; Multivitamins — verified importer seals, cheaper than online.
+        </p>
+
+        <div class="stat-chips mono">
+          <span class="stat-chip" style="background:rgba(245,158,11,0.2);border:1px solid rgba(245,158,11,0.5);color:#fde68a;">⚡ 27G WHEY</span>
+          <span class="stat-chip" style="background:rgba(6,182,212,0.2);border:1px solid rgba(6,182,212,0.5);color:#67e8f9;">💧 7G BCAA</span>
+          <span class="stat-chip" style="background:rgba(225,29,72,0.22);border:1px solid rgba(244,63,94,0.5);color:#fda4af;">💥 5G CREATINE</span>
+          <span class="stat-chip" style="background:rgba(16,185,129,0.2);border:1px solid rgba(16,185,129,0.5);color:#6ee7b7;">🧬 24 VITAMINS</span>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;">
+          <a href="#act4" class="btn-primary">Explore 12+ Brands ↓</a>
+          <a id="heroWhatsappBtn" href="https://wa.me/919876543210?text=Namaskar%20The%20Protein%20Company%2C%20mala%20protein%20offer%20baddal%20mahiti%20havi%20aahe." target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+            Inquire on WhatsApp 💬
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACT 2: SHOCKWAVE & PRO STACK QUARTET ================= -->
+  <section id="act2">
+    <div class="grid-bg"></div>
+    <canvas id="act2ShockCanvas" aria-hidden="true"></canvas>
+    <div class="bg-watermark display" aria-hidden="true">
+      <span>POWER</span>
+      <span>STACK</span>
+    </div>
+
+    <div class="container">
+      <div class="act2-grid">
+        <div id="act2Stage">
+          <div id="act2BcaaJar" class="jar-unit" style="width:170px;margin-right:-24px;z-index:10;filter:drop-shadow(0 25px 38px rgba(6,182,212,0.35));transform:rotateY(18deg) rotateZ(-6deg);">
+            <img src="./assets/tpc_blank_jar_3d.png" alt="BCAA 7G 3D Jar">
+            <div class="jar-label" style="background:linear-gradient(135deg,#083344,#0e7490,#155e75);border:1px solid #22d3ee;">
+              <div class="mono" style="font-size:7.5px;color:#a5f3fc;font-weight:700;">THE PROTEIN CO.</div>
+              <div class="display" style="font-size:20px;color:#ffffff;line-height:1.05;margin-top:3px;">BCAA<br><span style="color:#22d3ee;">7G</span></div>
+              <div class="mono" style="font-size:7px;color:#cffafe;margin-top:5px;">2:1:1 + ELECTROLYTES</div>
             </div>
+          </div>
 
-            <!-- Main Headline (Editorial Luxury Style) -->
+          <div id="act2WheyTub" style="width:248px;z-index:20;filter:drop-shadow(0 30px 48px rgba(255,90,0,0.42));">
+            <img src="./assets/tpc_whey_tub_3d.png" alt="Whey Isolate 3D Tub" style="width:100%;display:block;">
+          </div>
+
+          <div id="act2CreatineJar" class="jar-unit" style="width:170px;margin-left:-24px;z-index:10;filter:drop-shadow(0 25px 38px rgba(245,158,11,0.35));transform:rotateY(-18deg) rotateZ(6deg);">
+            <img src="./assets/tpc_blank_jar_3d.png" alt="Creatine Monohydrate 3D Jar">
+            <div class="jar-label" style="background:linear-gradient(135deg,#271306,#9a3412,#431407);border:1px solid #fbbf24;">
+              <div class="mono" style="font-size:7.5px;color:#fde68a;font-weight:700;">CREAPURE®</div>
+              <div class="display" style="font-size:17px;color:#ffffff;line-height:1.08;margin-top:3px;">CREATINE<br><span style="color:#fbbf24;">+ PUMP</span></div>
+              <div class="mono" style="font-size:7px;color:#fed7aa;margin-top:5px;">5G PURE MONOHYDRATE</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-card">
+          <div class="mono" style="font-size:10.5px;font-weight:800;letter-spacing:0.18em;color:#fbbf24;">
+            ★ SIGNATURE COMPLETE ARSENAL
+          </div>
+          <h2 id="stackTitle" class="display" style="font-size:34px;line-height:1.02;margin-top:8px;text-transform:uppercase;">
+            The Protein Company Pro Strength Stack
+          </h2>
+          <p id="stackTagline" style="font-size:13.5px;color:#d4d4d8;margin-top:8px;">
+            अल्ट्रा-प्युअर व्हे, मायक्रोनाईज्ड क्रिएटिन आणि शेकर कॉम्बो!
+          </p>
+
+          <div class="price-row">
+            <span id="stackPrice" class="display" style="font-size:38px;color:#fbbf24;">₹३,४९९</span>
+            <span id="stackMrp" class="mono" style="font-size:15px;color:#71717a;text-decoration:line-through;">₹४,५९९</span>
+            <span id="stackSaving" class="mono" style="font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(16,185,129,0.2);color:#6ee7b7;border:1px solid rgba(16,185,129,0.4);">
+              बचत ₹१,१००
+            </span>
+          </div>
+
+          <ul id="stackBenefits" style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#e4e4e7;margin-bottom:22px;">
+            <li>✓ 100% कोल्ड-मायक्रोफिल्टर्ड व्हे (27g Protein per scoop)</li>
+            <li>✓ Creapure® मायक्रोनाईज्ड क्रिएटिन (जलद मसल व्हॉल्यूम व ताकद)</li>
+            <li>✓ फ्री प्रीमियम जिम शेकर कप कॉम्बो सोबत मोफत!</li>
+          </ul>
+
+          <a id="stackOrderBtn" href="https://wa.me/919876543210?text=Namaskar%2C%20mala%20The%20Protein%20Company%20Pro%20Strength%20Stack%20(₹3499)%20book%20karaycha%20aahe." target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;">
+            Book Pro Stack on WhatsApp ➔
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACT 3: 4-ELEMENT KINETIC LAB MATRIX ================= -->
+  <section id="act3">
+    <div id="act3Track" class="act3-track">
+      <div class="act3-sticky">
+        <div class="grid-bg"></div>
+        <div id="act3Aura"></div>
+
+        <div class="container">
+          <div class="act3-layout">
             <div>
-              <h1 class="text-4xl sm:text-5xl lg:text-[4rem] font-black text-brandDark tracking-tight leading-[1.08]">
-                Proof over<br>
-                <span class="font-serif italic font-bold text-brandRed underline decoration-rose-300 decoration-wavy decoration-2">
-                  promises.
-                </span>
-              </h1>
-              <p class="font-marathi text-sm sm:text-base text-zinc-600 font-medium leading-relaxed mt-4 max-w-lg">
-                आम्ही देतो १००% अस्सल व भेसळमुक्त सप्लीमेंट्स. शून्य अमिनो स्पायकिंग, झिरो ब्लोटिंग. गारगोटी व कोल्हापूर परिसरातील ॲथलीट्स व जिम लव्हर्ससाठी ऑनलाईनपेक्षा स्वस्त आणि थेट ऑथराइज्ड इम्पोर्टर सीलसह!
+              <div id="act3Eyebrow" class="mono" style="font-size:11px;font-weight:800;letter-spacing:0.18em;color:#f59e0b;">
+                ELEMENT 01 / 04 · MUSCLE PROTEIN SYNTHESIS
+              </div>
+              <h2 id="act3Title" class="display" style="font-size:clamp(34px,4.5vw,50px);line-height:1.02;margin-top:10px;text-transform:uppercase;">
+                27G WHEY<br>ISOLATE BLAST
+              </h2>
+              <p id="act3Desc" style="font-size:14.5px;color:#d4d4d8;line-height:1.65;margin-top:14px;max-width:460px;">
+                Cold-microfiltered whey isolate drops straight into action—zero bloat with DigeZyme® digestive enzymes for fastest post-workout recovery.
               </p>
-            </div>
 
-            <!-- Value Prop Bullets -->
-            <div class="grid grid-cols-2 gap-3 pt-1 text-xs font-bold text-zinc-700">
-              <div class="flex items-center gap-2 bg-white/70 backdrop-blur-xs px-3 py-2 rounded-xl border border-zinc-200/80">
-                <span class="text-emerald-600 font-black">✓</span>
-                <span>२७g अल्ट्रा-प्युअर व्हे प्रोटीन</span>
+              <div class="matrix-pills" role="tablist" aria-label="4 Supplement Elements">
+                <button type="button" class="matrix-step-pill on" data-s="0" style="--accent-col:#f59e0b;"><span>01 · WHEY 27G</span><span>⚡</span></button>
+                <button type="button" class="matrix-step-pill" data-s="1" style="--accent-col:#06b6d4;"><span>02 · BCAA 7G</span><span>💧</span></button>
+                <button type="button" class="matrix-step-pill" data-s="2" style="--accent-col:#e11d48;"><span>03 · CREATINE</span><span>💥</span></button>
+                <button type="button" class="matrix-step-pill" data-s="3" style="--accent-col:#10b981;"><span>04 · MULTIVITAMINS</span><span>🧬</span></button>
               </div>
-              <div class="flex items-center gap-2 bg-white/70 backdrop-blur-xs px-3 py-2 rounded-xl border border-zinc-200/80">
-                <span class="text-emerald-600 font-black">✓</span>
-                <span>DigeZyme® (झिरो पोटदुखी)</span>
-              </div>
-              <div class="flex items-center gap-2 bg-white/70 backdrop-blur-xs px-3 py-2 rounded-xl border border-zinc-200/80">
-                <span class="text-emerald-600 font-black">✓</span>
-                <span>ऑनलाइनपेक्षा थेट ₹८००+ स्वस्त</span>
-              </div>
-              <div class="flex items-center gap-2 bg-white/70 backdrop-blur-xs px-3 py-2 rounded-xl border border-zinc-200/80">
-                <span class="text-emerald-600 font-black">✓</span>
-                <span>गारगोटीत सेम-डे पिकअप/डिलिव्हरी</span>
+
+              <div style="margin-top:22px;max-width:470px;">
+                <div class="mono" style="display:flex;justify-content:space-between;font-size:10.5px;margin-bottom:6px;">
+                  <span style="color:#a1a1aa;">SYSTEM RECOVERY CHARGE</span>
+                  <span id="act3ChargeTxt" style="color:#fde68a;font-weight:800;">WHEY 27G · RAPID ABSORB</span>
+                </div>
+                <div style="height:6px;width:100%;border-radius:999px;background:rgba(255,255,255,0.1);overflow:hidden;">
+                  <div id="act3ChargeBar" style="height:100%;width:25%;background:linear-gradient(90deg,#f59e0b,#ff5a00);border-radius:999px;transition:width 0.3s ease;"></div>
+                </div>
               </div>
             </div>
 
-            <!-- Action CTAs -->
-            <div class="flex flex-wrap items-center gap-4 pt-2">
-              <a href="#products" 
-                 class="px-7 py-3.5 rounded-full bg-white text-zinc-900 border border-zinc-300 hover:border-zinc-900 font-extrabold text-xs sm:text-sm tracking-wide shadow-xs transition-all flex items-center gap-2">
-                <span>Explore the range</span>
-                <span class="text-brandRed font-black">➔</span>
-              </a>
+            <div id="act3VisualBox">
+              <div id="act3RingGlow" style="position:absolute;width:340px;height:340px;border-radius:50%;transform:translateZ(-80px);background:radial-gradient(circle,rgba(245,158,11,0.34),transparent 70%);filter:blur(24px);pointer-events:none;"></div>
 
-              <a href="https://wa.me/919876543210?text=Namaskar%20The Protein Company%20Nutrition,%20mala%20protein%20offer%20baddal%20mahiti%20havi%20aahe." 
-                 target="_blank"
-                 class="btn-red-cta px-7 py-3.5 rounded-full font-extrabold text-xs sm:text-sm tracking-wide shadow-md flex items-center gap-2.5">
-                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.861.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086.159.058 1.011.477 1.184.564.173.086.289.13.332.202.043.072.043.419-.101.824z"/></svg>
-                <span>Instant WhatsApp Order</span>
-              </a>
-            </div>
-
-          </div>
-
-          <!-- Right Column (Clean Studio 3-Product Lineup Artwork) (6 cols) -->
-          <div class="lg:col-span-6 relative flex flex-col items-center justify-center">
-            
-            <div class="relative w-full max-w-lg rounded-2xl overflow-hidden p-2 bg-white/40 backdrop-blur-xs border border-white/80 shadow-lg">
-              
-              <!-- Clean Commercial Lineup Image -->
-              <img src="./assets/protein-hero-lineup.jpg" 
-                   alt="The Protein Company Clean Supplement Lineup: Whey Isolate, Next Gen Whey, Creatine" 
-                   class="w-full h-auto object-cover rounded-xl transform hover:scale-[1.02] transition-transform duration-500">
-
-              <!-- Floating Spec Pill 1 (Top Left) -->
-              <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-zinc-200 shadow-sm flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span class="text-[10px] font-black uppercase text-zinc-900 tracking-wider">27g Pure Protein</span>
+              <div id="mVis0" class="m-vis-state" style="opacity:1;">
+                <img src="./assets/tpc_shaker_3d.png" alt="Shaker Cup" style="position:absolute;right:10%;bottom:24px;width:132px;filter:drop-shadow(0 20px 30px rgba(0,0,0,0.65));">
+                <img src="./assets/tpc_whey_tub_3d.png" alt="Whey Protein Tub" style="position:relative;left:-28px;width:225px;filter:drop-shadow(0 25px 40px rgba(245,158,11,0.35));z-index:4;">
+                <img id="mScoop0" src="./assets/tpc_scoop_3d.png" alt="Gold Scoop" style="position:absolute;right:8%;top:22px;width:175px;z-index:6;filter:drop-shadow(0 18px 26px rgba(0,0,0,0.65));transition:transform 0.25s ease;">
               </div>
 
-              <!-- Floating Spec Pill 2 (Bottom Right) -->
-              <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full border border-zinc-200 shadow-sm flex items-center gap-1.5">
-                <span class="text-brandRed text-xs">🛡️</span>
-                <span class="text-[10px] font-bold text-zinc-900">Official Importer Seal</span>
+              <div id="mVis1" class="m-vis-state" style="opacity:0;pointer-events:none;">
+                <div class="jar-unit" style="width:248px;filter:drop-shadow(0 28px 46px rgba(6,182,212,0.52));">
+                  <img src="./assets/tpc_blank_jar_3d.png" alt="BCAA 7G Jar">
+                  <div class="jar-label" style="background:linear-gradient(135deg,#082f49,#0284c7,#0e7490);border:1.5px solid #67e8f9;">
+                    <div class="mono" style="font-size:10px;color:#cffafe;font-weight:800;">SCIVATION · TPC ARENA</div>
+                    <div class="display" style="font-size:28px;color:#ffffff;line-height:1.02;margin-top:4px;">BCAA<br><span style="color:#67e8f9;">7G 2:1:1</span></div>
+                    <div class="mono" style="font-size:9px;color:#e0f2fe;margin-top:6px;">ELECTROLYTES · ZERO SUGAR</div>
+                  </div>
+                </div>
               </div>
 
+              <div id="mVis2" class="m-vis-state" style="opacity:0;pointer-events:none;">
+                <div class="jar-unit" style="width:248px;filter:drop-shadow(0 28px 46px rgba(225,29,72,0.55));">
+                  <img src="./assets/tpc_blank_jar_3d.png" alt="Creatine and C4 Jar">
+                  <div class="jar-label" style="background:linear-gradient(135deg,#3b0712,#be123c,#9a3412);border:1.5px solid #fde047;">
+                    <div class="mono" style="font-size:10px;color:#fde047;font-weight:800;">ATP IGNITION FORMULA</div>
+                    <div class="display" style="font-size:25px;color:#ffffff;line-height:1.05;margin-top:4px;">CREATINE<br><span style="color:#fde047;">+ C4 PUMP</span></div>
+                    <div class="mono" style="font-size:9px;color:#ffe4e6;margin-top:6px;">5G CREAPURE · BETA-ALANINE</div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="mVis3" class="m-vis-state" style="opacity:0;pointer-events:none;">
+                <div class="jar-unit" style="width:248px;filter:drop-shadow(0 28px 46px rgba(16,185,129,0.48));">
+                  <img src="./assets/tpc_blank_jar_3d.png" alt="Multivitamins and Omega 3 Jar">
+                  <div class="jar-label" style="background:linear-gradient(135deg,#022c22,#047857,#065f46);border:1.5px solid #34d399;">
+                    <div class="mono" style="font-size:10px;color:#a7f3d0;font-weight:800;">DAILY RECOVERY STACK</div>
+                    <div class="display" style="font-size:23px;color:#ffffff;line-height:1.05;margin-top:4px;">MULTI<br><span style="color:#fbbf24;">VITAMINS</span></div>
+                    <div class="mono" style="font-size:9px;color:#d1fae5;margin-top:6px;">24 ESSENTIALS · ZMA · OMEGA-3</div>
+                  </div>
+                </div>
+              </div>
             </div>
-
-            <!-- Slider Dots (RUN Style) -->
-            <div class="flex items-center gap-2 mt-4">
-              <span class="w-8 h-2 rounded-full bg-zinc-900 inline-block"></span>
-              <span class="w-2 h-2 rounded-full bg-zinc-300 inline-block"></span>
-              <span class="w-2 h-2 rounded-full bg-zinc-300 inline-block"></span>
-            </div>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= 5. TRUST PILLARS BAR (RUN VALUE PROPS) ================= -->
-  <section class="border-y border-softBorder bg-white py-6">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-left">
-        
-        <div class="flex items-start gap-3">
-          <div class="w-10 h-10 rounded-xl bg-zinc-100 flex items-center justify-center text-lg text-zinc-800 shrink-0">
-            🛡️
-          </div>
-          <div>
-            <h4 class="text-xs font-black text-brandDark uppercase tracking-wider">100% Authentic</h4>
-            <p class="text-[11px] text-zinc-500 mt-0.5">थेट कंपनी व ऑथराइज्ड इम्पोर्टरकडून खरेदी.</p>
           </div>
         </div>
-
-        <div class="flex items-start gap-3">
-          <div class="w-10 h-10 rounded-xl bg-zinc-100 flex items-center justify-center text-lg text-zinc-800 shrink-0">
-            🏷️
-          </div>
-          <div>
-            <h4 class="text-xs font-black text-brandDark uppercase tracking-wider">Better Than Online</h4>
-            <p class="text-[11px] text-zinc-500 mt-0.5">ऑनलाईन पोर्टलपेक्षा स्वस्त आणि नो डिलिव्हरी चार्जेस.</p>
-          </div>
-        </div>
-
-        <div class="flex items-start gap-3">
-          <div class="w-10 h-10 rounded-xl bg-zinc-100 flex items-center justify-center text-lg text-zinc-800 shrink-0">
-            ⚡
-          </div>
-          <div>
-            <h4 class="text-xs font-black text-brandDark uppercase tracking-wider">Same-Day Delivery</h4>
-            <p class="text-[11px] text-zinc-500 mt-0.5">गारगोटी व भुदरगड तालुक्यात झटपट डिलिव्हरी.</p>
-          </div>
-        </div>
-
-        <div class="flex items-start gap-3">
-          <div class="w-10 h-10 rounded-xl bg-zinc-100 flex items-center justify-center text-lg text-zinc-800 shrink-0">
-            💬
-          </div>
-          <div>
-            <h4 class="text-xs font-black text-brandDark uppercase tracking-wider">Free Diet Advice</h4>
-            <p class="text-[11px] text-zinc-500 mt-0.5">डाएट व सायकलबाबत मोफत मार्गदर्शन.</p>
-          </div>
-        </div>
-
       </div>
     </div>
   </section>
 
-  <!-- ================= 5.5 OFFICIAL AUTHORIZED BRANDS WE STOCK ================= -->
-  <section id="brands" class="py-12 bg-white border-b border-softBorder">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Brand Section Header -->
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4 pb-4 border-b border-zinc-100">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-black tracking-widest text-brandRed uppercase">100% ORIGINAL IMPORTER SEALS</span>
-            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
-              DIRECT STORE STOCK
-            </span>
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-black text-brandDark tracking-tight mt-1">
-            अधिकृत आंतरराष्ट्रीय व भारतीय ब्रँड्स (Brands We Sell)
-          </h2>
-          <p class="text-xs text-zinc-500 font-marathi mt-1">
-            आमच्या गारगोटी स्टोअरमध्ये उपलब्ध असलेले जगातील व भारतातील अग्रगण्य ओरिजिनल सप्लीमेंट ब्रँड्स. खालील कोणत्याही ब्रँडवर क्लिक करून त्याचे प्रॉडक्ट्स फिल्टर करा:
-          </p>
+  <!-- ================= ACT 4: BRIGHT KINETIC BRANDS ARENA & LIVE CATALOG ================= -->
+  <section id="act4">
+    <div class="container">
+      <div style="text-align:center;">
+        <div class="mono" style="font-size:11px;font-weight:800;letter-spacing:0.2em;color:#e11d48;">
+          12+ STOCKED GLOBAL &amp; INDIAN BRANDS · CHEAPER THAN ONLINE
         </div>
-        
-        <div class="flex items-center gap-2 text-xs text-zinc-500">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span class="font-bold text-zinc-700">12+ Top Brands In-Store</span>
-        </div>
-      </div>
-
-      <!-- Brands Grid (12 Brands from physical shelves) -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5 sm:gap-4">
-        
-        <!-- Brand 1: ON -->
-        <div onclick="filterBrand('on')" class="brand-card group p-4 rounded-2xl border border-zinc-200 hover:border-red-600 bg-white hover:bg-red-50/20 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[9px] font-black uppercase tracking-wider text-red-600 bg-red-50 px-2 py-0.5 rounded border border-red-200">🇺🇸 USA</span>
-              <span class="text-[9px] font-bold text-zinc-400">Glanbia</span>
-            </div>
-            <h4 class="font-black text-base text-zinc-900 group-hover:text-red-600 transition-colors">
-              Optimum Nutrition
-            </h4>
-            <p class="text-[11px] font-bold text-zinc-600 mt-0.5 font-display">GOLD STANDARD WHEY</p>
-          </div>
-          <div class="mt-3 pt-2 border-t border-zinc-100 flex items-center justify-between text-[10px] text-zinc-500 font-medium">
-            <span>World's #1 Whey</span>
-            <span class="text-red-600 font-black">पहा ➔</span>
-          </div>
-        </div>
-
-        <!-- Brand 2: MuscleTech -->
-        <div onclick="filterBrand('muscletech')" class="brand-card group p-4 rounded-2xl border border-zinc-200 hover:border-zinc-900 bg-white hover:bg-zinc-50 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[9px] font-black uppercase tracking-wider text-zinc-900 bg-zinc-100 px-2 py-0.5 rounded border border-zinc-300">🇺🇸 USA</span>
-              <span class="text-[9px] font-bold text-zinc-400">MusclePro</span>
-            </div>
-            <h4 class="font-black text-base text-zinc-900 group-hover:text-zinc-950 transition-colors">
-              MuscleTech
-            </h4>
-            <p class="text-[11px] font-bold text-zinc-600 mt-0.5 font-display">NITRO-TECH & MASS</p>
-          </div>
-          <div class="mt-3 pt-2 border-t border-zinc-100 flex items-center justify-between text-[10px] text-zinc-500 font-medium">
-            <span>USA #1 Selling</span>
-            <span class="text-zinc-900 font-black">पहा ➔</span>
-          </div>
-        </div>
-
-        <!-- Brand 3: Cellucor C4 -->
-        <div onclick="filterBrand('cellucor')" class="brand-card group p-4 rounded-2xl border border-zinc-200 hover:border-amber-500 bg-white hover:bg-amber-50/20 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[9px] font-black uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">🇺🇸 USA</span>
-              <span class="text-[9px] font-bold text-amber-600">Pre-Workout</span>
-            </div>
-            <h4 class="font-black text-base text-zinc-900 group-hover:text-amber-600 transition-colors">
-              Cellucor (C4)
-            </h4>
-            <p class="text-[11px] font-bold text-zinc-600 mt-0.5 font-display">ORIGINAL EXPLOSIVE</p>
-          </div>
-          <div class="mt-3 pt-2 border-t border-zinc-100 flex items-center justify-between text-[10px] text-zinc-500 font-medium">
-            <span>America's #1 Pump</span>
-            <span class="text-amber-600 font-black">पहा ➔</span>
-          </div>
-        </div>
-
-        <!-- Brand 4: Scivation XTEND -->
-        <div onclick="filterBrand('scivation')" class="brand-card group p-4 rounded-2xl border border-zinc-200 hover:border-blue-600 bg-white hover:bg-blue-50/20 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[9px] font-black uppercase tracking-wider text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">🇺🇸 USA</span>
-              <span class="text-[9px] font-bold text-blue-600">BCAAs 7G</span>
-            </div>
-            <h4 class="font-black text-base text-zinc-900 group-hover:text-blue-600 transition-colors">
-              Scivation XTEND
-            </h4>
-            <p class="text-[11px] font-bold text-zinc-600 mt-0.5 font-display">7G BCAAs + HYDRATION</p>
-          </div>
-          <div class="mt-3 pt-2 border-t border-zinc-100 flex items-center justify-between text-[10px] text-zinc-500 font-medium">
-            <span>World's #1 BCAA</span>
-            <span class="text-blue-600 font-black">पहा ➔</span>
-          </div>
-        </div>
-
-        <!-- Brand 5: GNC Live Well -->
-        <div onclick="filterBrand('gnc')" class="brand-card group p-4 rounded-2xl border border-zinc-200 hover:border-rose-600 bg-white hover:bg-rose-50/20 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[9px] font-black uppercase tracking-wider text-rose-700 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">🇺🇸 USA</span>
-              <span class="text-[9px] font-bold text-zinc-400">Guardian</span>
-            </div>
-            <h4 class="font-black text-base text-zinc-900 group-hover:text-rose-600 transition-colors">
-              GNC Live Well
-            </h4>
-            <p class="text-[11px] font-bold text-zinc-600 mt-0.5 font-display">PRO PERFORMANCE</p>
-          </div>
-          <div class="mt-3 pt-2 border-t border-zinc-100 flex items-center justify-between text-[10px] text-zinc-500 font-medium">
-            <span>US Gold Standard</span>
-            <span class="text-rose-600 font-black">पहा ➔</span>
-          </div>
-        </div>
-
-        <!-- Brand 6: Fuel One / MuscleBlaze -->
-        <div onclick="filterBrand('fuel-one')" class="brand-card group p-4 rounded-2xl border border-zinc-200 hover:border-orange-500 bg-white hover:bg-orange-50/20 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[9px] font-black uppercase tracking-wider text-orange-700 bg-orange-50 px-2 py-0.5 rounded border border-orange-200">🇮🇳 INDIA</span>
-              <span class="text-[9px] font-bold text-emerald-600">Labdoor USA</span>
-            </div>
-            <h4 class="font-black text-base text-zinc-900 group-hover:text-orange-600 transition-colors">
-              Fuel One
-            </h4>
-            <p class="text-[11px] font-bold text-zinc-600 mt-0.5 font-display">ALPHA MAX 100% WHEY</p>
-          </div>
-          <div class="mt-3 pt-2 border-t border-zinc-100 flex items-center justify-between text-[10px] text-zinc-500 font-medium">
-            <span>26g Protein / Scoop</span>
-            <span class="text-orange-600 font-black">पहा ➔</span>
-          </div>
-        </div>
-
-        <!-- Brand 7: Venky's Nutrition -->
-        <div onclick="filterBrand('venkys')" class="brand-card group p-4 rounded-2xl border border-zinc-200 hover:border-sky-600 bg-white hover:bg-sky-50/20 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[9px] font-black uppercase tracking-wider text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">🇮🇳 INDIA</span>
-              <span class="text-[9px] font-bold text-sky-600">Lactose Free</span>
-            </div>
-            <h4 class="font-black text-base text-zinc-900 group-hover:text-sky-600 transition-colors">
-              Venky's Nutrition
-            </h4>
-            <p class="text-[11px] font-bold text-zinc-600 mt-0.5 font-display">ALBUMEN PLUS EGG</p>
-          </div>
-          <div class="mt-3 pt-2 border-t border-zinc-100 flex items-center justify-between text-[10px] text-zinc-500 font-medium">
-            <span>Pure Egg Protein</span>
-            <span class="text-sky-600 font-black">पहा ➔</span>
-          </div>
-        </div>
-
-        <!-- Brand 8: Ronnie Coleman RCSS -->
-        <div onclick="filterBrand('ronnie-coleman')" class="brand-card group p-4 rounded-2xl border border-zinc-200 hover:border-red-700 bg-white hover:bg-red-50/20 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[9px] font-black uppercase tracking-wider text-red-700 bg-red-50 px-2 py-0.5 rounded border border-red-200">🇺🇸 USA</span>
-              <span class="text-[9px] font-bold text-zinc-400">SSNC Auth</span>
-            </div>
-            <h4 class="font-black text-base text-zinc-900 group-hover:text-red-700 transition-colors">
-              Ronnie Coleman
-            </h4>
-            <p class="text-[11px] font-bold text-zinc-600 mt-0.5 font-display">PRO-ANTIUM BLEND</p>
-          </div>
-          <div class="mt-3 pt-2 border-t border-zinc-100 flex items-center justify-between text-[10px] text-zinc-500 font-medium">
-            <span>8x Mr. Olympia</span>
-            <span class="text-red-700 font-black">पहा ➔</span>
-          </div>
-        </div>
-
-        <!-- Brand 9: BPI Sports -->
-        <div onclick="filterBrand('bpi-sports')" class="brand-card group p-4 rounded-2xl border border-zinc-200 hover:border-cyan-600 bg-white hover:bg-cyan-50/20 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[9px] font-black uppercase tracking-wider text-cyan-700 bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200">🇺🇸 USA</span>
-              <span class="text-[9px] font-bold text-zinc-400">Bright Auth</span>
-            </div>
-            <h4 class="font-black text-base text-zinc-900 group-hover:text-cyan-600 transition-colors">
-              BPI Sports
-            </h4>
-            <p class="text-[11px] font-bold text-zinc-600 mt-0.5 font-display">1 WHEY & ISO-HD</p>
-          </div>
-          <div class="mt-3 pt-2 border-t border-zinc-100 flex items-center justify-between text-[10px] text-zinc-500 font-medium">
-            <span>Ultra Pure Protein</span>
-            <span class="text-cyan-600 font-black">पहा ➔</span>
-          </div>
-        </div>
-
-        <!-- Brand 10: Kevin Levrone -->
-        <div onclick="filterBrand('kevin-levrone')" class="brand-card group p-4 rounded-2xl border border-zinc-200 hover:border-amber-600 bg-white hover:bg-amber-50/20 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[9px] font-black uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">🇬🇧 EU</span>
-              <span class="text-[9px] font-bold text-amber-600">Gold Line</span>
-            </div>
-            <h4 class="font-black text-base text-zinc-900 group-hover:text-amber-600 transition-colors">
-              Kevin Levrone
-            </h4>
-            <p class="text-[11px] font-bold text-zinc-600 mt-0.5 font-display">DNA ANABOLIC MASS</p>
-          </div>
-          <div class="mt-3 pt-2 border-t border-zinc-100 flex items-center justify-between text-[10px] text-zinc-500 font-medium">
-            <span>Heavy Muscle Mass</span>
-            <span class="text-amber-600 font-black">पहा ➔</span>
-          </div>
-        </div>
-
-        <!-- Brand 11: Pintola -->
-        <div onclick="filterBrand('pintola')" class="brand-card group p-4 rounded-2xl border border-zinc-200 hover:border-yellow-700 bg-white hover:bg-yellow-50/20 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[9px] font-black uppercase tracking-wider text-yellow-800 bg-yellow-50 px-2 py-0.5 rounded border border-yellow-200">🇮🇳 INDIA</span>
-              <span class="text-[9px] font-bold text-emerald-600">100% Pure</span>
-            </div>
-            <h4 class="font-black text-base text-zinc-900 group-hover:text-yellow-800 transition-colors">
-              Pintola
-            </h4>
-            <p class="text-[11px] font-bold text-zinc-600 mt-0.5 font-display">HIGH-PROTEIN PB</p>
-          </div>
-          <div class="mt-3 pt-2 border-t border-zinc-100 flex items-center justify-between text-[10px] text-zinc-500 font-medium">
-            <span>30g Protein / 100g</span>
-            <span class="text-yellow-800 font-black">पहा ➔</span>
-          </div>
-        </div>
-
-        <!-- Brand 12: The Protein Company -->
-        <div onclick="filterBrand('the-protein-co')" class="brand-card group p-4 rounded-2xl border-2 border-brandRed bg-rose-50/30 shadow-xs hover:shadow-md transition-all cursor-pointer flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-[9px] font-black uppercase tracking-wider text-white bg-brandRed px-2 py-0.5 rounded">EXCLUSIVE</span>
-              <span class="text-[9px] font-bold text-brandRed">Store House</span>
-            </div>
-            <h4 class="font-black text-base text-zinc-900 group-hover:text-brandRed transition-colors">
-              The Protein Co.
-            </h4>
-            <p class="text-[11px] font-bold text-zinc-600 mt-0.5 font-display">ISOLATE & CREAPURE</p>
-          </div>
-          <div class="mt-3 pt-2 border-t border-rose-100 flex items-center justify-between text-[10px] text-zinc-500 font-medium">
-            <span>Direct Value Formulation</span>
-            <span class="text-brandRed font-black">पहा ➔</span>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Importer Guarantee Strip -->
-      <div class="mt-8 p-5 rounded-3xl bg-zinc-50 border border-zinc-200 flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg font-black shrink-0">
-            🛡️
-          </div>
-          <div>
-            <h5 class="font-extrabold text-zinc-900 text-sm">अधिकृत इम्पोर्टर पडताळणीची १००% हमी (Official Importer Certified)</h5>
-            <p class="text-zinc-500 font-marathi text-xs mt-0.5">
-              प्रत्येक डब्यावर अधिकृत इम्पोर्टरचा स्क्रॅच कोड (Glanbia, MusclePro, SSNC, Bright Commodities) असतो. १००% अस्सल असल्याची पडताळणी दुकानातच करून दिली जाते.
-            </p>
-          </div>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <a href="https://wa.me/919876543210?text=Namaskar%20The%20Protein%20Company,%20mala%20original%20brand%20stock%20baddal%20mahiti%20havi%20aahe." 
-             target="_blank"
-             class="btn-red-cta px-5 py-2.5 rounded-full text-xs font-bold flex items-center gap-2">
-            <span>Check Brand Stock on WhatsApp</span>
-            <span>💬</span>
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-
-  <!-- ================= 6. PRODUCT GRID & SPOTLIGHT (RUN IMAGE 3 STYLE) ================= -->
-  <section id="products" class="py-12 sm:py-16 bg-brandCream/40">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Section Title Header -->
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4 pb-4 border-b border-zinc-200">
-        <div>
-          <span class="text-xs font-black tracking-widest text-brandRed uppercase">AUTHENTIC SPORTS NUTRITION</span>
-          <h2 class="text-2xl sm:text-3xl font-black text-brandDark tracking-tight mt-1">
-            Top Performing Supplements & Stacks
-          </h2>
-        </div>
-        <div class="text-xs text-zinc-500 font-medium">
-          दिसणारे सर्व प्रॉडक्ट्स १००% इन-स्टॉक आहेत.
-        </div>
-      </div>
-
-      <!-- Grid with Left Feature Spotlight Card + Full Real Shelf Products Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch" id="productsGrid">
-        
-        <!-- Left Feature Spotlight Card (Dark Aesthetic) -->
-        <div class="rounded-3xl p-7 bg-gradient-to-br from-zinc-950 via-zinc-900 to-black text-white flex flex-col justify-between shadow-md relative overflow-hidden group sm:col-span-2 lg:col-span-1">
-          <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-rose-600/20 rounded-full blur-2xl group-hover:scale-125 transition-transform duration-700"></div>
-          
-          <div class="space-y-4 relative z-10">
-            <span class="text-[10px] font-black tracking-widest uppercase bg-white/10 px-3 py-1 rounded-full border border-white/20 inline-block">
-              THE PROTEIN COMPANY ELITE
-            </span>
-            <h3 class="text-2xl sm:text-3xl font-black leading-tight tracking-tight">
-              Born for the grind. Street ready.
-            </h3>
-            <p class="text-xs text-zinc-400 font-marathi leading-relaxed">
-              हाय-इंटेन्सिटी ट्रेनिंग आणि लीन मसल ग्रोथसाठी डिझाईन केलेले १००% ओरिजिनल आंतरराष्ट्रीय ब्रँड्स. थेट ऑथराइज्ड इम्पोर्टर पडताळणीसह!
-            </p>
-          </div>
-
-          <div class="pt-8 relative z-10">
-            <div class="text-xs text-zinc-400 space-y-2 mb-6">
-              <div class="flex items-center gap-2">
-                <span class="text-emerald-400">●</span> 100% Genuine Importer Scratch Codes
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="text-emerald-400">●</span> Zero Nitrogen Spiking Guaranteed
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="text-emerald-400">●</span> Instant Same-Day Store Pickup
-              </div>
-            </div>
-            
-            <a href="https://wa.me/919876543210?text=Namaskar%20The%20Protein%20Company,%20mala%20offer%20baddal%20bolaycha%20aahe." 
-               target="_blank"
-               class="w-full py-3 rounded-full bg-white text-black font-extrabold text-xs text-center block hover:bg-zinc-200 transition-colors">
-              Chat on WhatsApp ➔
-            </a>
-          </div>
-        </div>
-
-        <!-- Product 1: Optimum Nutrition (ON) Gold Standard 100% Whey -->
-        <div class="product-card product-item bg-white rounded-3xl p-5 border border-softBorder flex flex-col justify-between relative" data-category="protein" data-brand="on">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 font-black text-[10px] tracking-wide uppercase border border-red-200">
-                WORLD'S #1 WHEY
-              </span>
-              <span class="text-[10px] font-bold text-emerald-600 flex items-center gap-1">● In Stock</span>
-            </div>
-            <div class="h-48 w-full rounded-2xl bg-zinc-50 border border-zinc-100 flex items-center justify-center p-3 mb-4">
-              <img src="./assets/whey-isolate-bottle.jpg" alt="Optimum Nutrition Gold Standard 100% Whey" class="h-44 object-contain">
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-1 text-[11px] text-amber-500 font-bold">
-                <span>★★★★★</span>
-                <span class="text-zinc-400 text-[10px]">(520+ reviews)</span>
-              </div>
-              <h4 class="font-extrabold text-sm sm:text-base text-zinc-900 leading-snug">
-                Optimum Nutrition (ON) Gold Standard 100% Whey (5 lbs)
-              </h4>
-              <p class="text-xs text-zinc-500 font-marathi">
-                २४g व्हे आयसोलेट ब्लेंड • ५.५g BCAAs • Glanbia अधिकृत स्क्रॅच कोड
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-zinc-100 text-[10px]">
-              <span class="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 font-medium">Double Rich Chocolate</span>
-              <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-medium">Glanbia Auth</span>
-            </div>
-          </div>
-          <div class="pt-4 mt-4 border-t border-zinc-100">
-            <div class="flex items-baseline justify-between mb-3">
-              <div>
-                <span id="prod-price-on-gold-standard" class="text-xl font-black text-zinc-900">₹६,४९९</span>
-                <span id="prod-mrp-on-gold-standard" class="text-xs text-zinc-400 line-through ml-1.5">₹८,०९९</span>
-              </div>
-              <span id="prod-saving-on-gold-standard" class="text-xs font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">
-                Save ₹1,600
-              </span>
-            </div>
-            <a href="https://wa.me/919876543210?text=Namaskar,%20mala%20Optimum%20Nutrition%20Gold%20Standard%20Whey%205lbs%20(₹6499)%20order%20karaycha%20aahe." 
-               target="_blank"
-               class="btn-red-cta w-full py-2.5 rounded-full font-bold text-xs flex items-center justify-center gap-2">
-              <span>Order on WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Product 2: MuscleTech Nitro-Tech Whey Gold -->
-        <div class="product-card product-item bg-white rounded-3xl p-5 border border-softBorder flex flex-col justify-between relative" data-category="protein" data-brand="muscletech">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-900 font-black text-[10px] tracking-wide uppercase border border-zinc-300">
-                TOP SELLER USA
-              </span>
-              <span class="text-[10px] font-bold text-emerald-600 flex items-center gap-1">● In Stock</span>
-            </div>
-            <div class="h-48 w-full rounded-2xl bg-zinc-50 border border-zinc-100 flex items-center justify-center p-3 mb-4">
-              <img src="./assets/whey-isolate-bottle.jpg" alt="MuscleTech Nitro-Tech 100% Whey Gold" class="h-44 object-contain">
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-1 text-[11px] text-amber-500 font-bold">
-                <span>★★★★★</span>
-                <span class="text-zinc-400 text-[10px]">(340 reviews)</span>
-              </div>
-              <h4 class="font-extrabold text-sm sm:text-base text-zinc-900 leading-snug">
-                MuscleTech Nitro-Tech 100% Whey Gold (4 lbs / 1.8 kg)
-              </h4>
-              <p class="text-xs text-zinc-500 font-marathi">
-                २४g मायक्रोफिल्टर्ड व्हे पेप्टाइड्स • ५.५g BCAAs • MusclePro Verified
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-zinc-100 text-[10px]">
-              <span class="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 font-medium">Double Rich Chocolate</span>
-              <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-medium">MusclePro Auth</span>
-            </div>
-          </div>
-          <div class="pt-4 mt-4 border-t border-zinc-100">
-            <div class="flex items-baseline justify-between mb-3">
-              <div>
-                <span id="prod-price-muscletech-nitro-tech" class="text-xl font-black text-zinc-900">₹४,९९९</span>
-                <span id="prod-mrp-muscletech-nitro-tech" class="text-xs text-zinc-400 line-through ml-1.5">₹६,४९९</span>
-              </div>
-              <span id="prod-saving-muscletech-nitro-tech" class="text-xs font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">
-                Save ₹1,500
-              </span>
-            </div>
-            <a href="https://wa.me/919876543210?text=Namaskar,%20mala%20MuscleTech%20Nitro-Tech%20Whey%20Gold%20(₹4999)%20order%20karaycha%20aahe." 
-               target="_blank"
-               class="btn-red-cta w-full py-2.5 rounded-full font-bold text-xs flex items-center justify-center gap-2">
-              <span>Order on WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Product 3: Cellucor C4 Original Pre-Workout -->
-        <div class="product-card product-item bg-white rounded-3xl p-5 border border-amber-300/60 shadow-xs flex flex-col justify-between relative" data-category="preworkout" data-brand="cellucor">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 font-black text-[10px] tracking-wide uppercase border border-amber-200">
-                ⚡ AMERICA'S #1 PRE-WORKOUT
-              </span>
-              <span class="text-[10px] font-bold text-emerald-600 flex items-center gap-1">● In Stock</span>
-            </div>
-            <div class="h-48 w-full rounded-2xl bg-amber-50/40 border border-amber-100 flex items-center justify-center p-3 mb-4">
-              <img src="./assets/creatine-jar.jpg" alt="Cellucor C4 Original Pre-Workout" class="h-44 object-contain">
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-1 text-[11px] text-amber-500 font-bold">
-                <span>★★★★★</span>
-                <span class="text-zinc-400 text-[10px]">(410 reviews)</span>
-              </div>
-              <h4 class="font-extrabold text-sm sm:text-base text-zinc-900 leading-snug">
-                Cellucor C4 Original Pre-Workout (30 Servings)
-              </h4>
-              <p class="text-xs text-zinc-500 font-marathi">
-                १५०mg कॅफिन • CarnoSyn® बीटा-अलॅनिन • तीव्र पंप व फोकस
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-zinc-100 text-[10px]">
-              <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 font-medium">Icy Blue Razz</span>
-              <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 font-medium">Fruit Punch</span>
-            </div>
-          </div>
-          <div class="pt-4 mt-4 border-t border-zinc-100">
-            <div class="flex items-baseline justify-between mb-3">
-              <div>
-                <span id="prod-price-cellucor-c4" class="text-xl font-black text-zinc-900">₹१,९९९</span>
-                <span id="prod-mrp-cellucor-c4" class="text-xs text-zinc-400 line-through ml-1.5">₹२,७९९</span>
-              </div>
-              <span id="prod-saving-cellucor-c4" class="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">
-                Save ₹800
-              </span>
-            </div>
-            <a href="https://wa.me/919876543210?text=Namaskar,%20mala%20Cellucor%20C4%20Pre-Workout%20(₹1999)%20order%20karaycha%20aahe." 
-               target="_blank"
-               class="btn-red-cta w-full py-2.5 rounded-full font-bold text-xs flex items-center justify-center gap-2">
-              <span>Order on WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Product 4: Scivation XTEND Original BCAA 7G -->
-        <div class="product-card product-item bg-white rounded-3xl p-5 border border-blue-200 flex flex-col justify-between relative" data-category="bcaa" data-brand="scivation">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 font-black text-[10px] tracking-wide uppercase border border-blue-200">
-                GLOBAL #1 BCAA
-              </span>
-              <span class="text-[10px] font-bold text-emerald-600 flex items-center gap-1">● In Stock</span>
-            </div>
-            <div class="h-48 w-full rounded-2xl bg-blue-50/30 border border-blue-100 flex items-center justify-center p-3 mb-4">
-              <img src="./assets/creatine-jar.jpg" alt="Scivation XTEND Original BCAA 7G" class="h-44 object-contain">
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-1 text-[11px] text-amber-500 font-bold">
-                <span>★★★★★</span>
-                <span class="text-zinc-400 text-[10px]">(280 reviews)</span>
-              </div>
-              <h4 class="font-extrabold text-sm sm:text-base text-zinc-900 leading-snug">
-                Scivation XTEND Original BCAA 7G (30 Servings)
-              </h4>
-              <p class="text-xs text-zinc-500 font-marathi">
-                ७g BCAAs २:१:१ • इलेक्ट्रोलाइट्स हायड्रेशन • ०g कॅलरीज
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-zinc-100 text-[10px]">
-              <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 font-medium">Watermelon</span>
-              <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 font-medium">Mango Madness</span>
-            </div>
-          </div>
-          <div class="pt-4 mt-4 border-t border-zinc-100">
-            <div class="flex items-baseline justify-between mb-3">
-              <div>
-                <span id="prod-price-scivation-xtend" class="text-xl font-black text-zinc-900">₹१,७९९</span>
-                <span id="prod-mrp-scivation-xtend" class="text-xs text-zinc-400 line-through ml-1.5">₹२,३९९</span>
-              </div>
-              <span id="prod-saving-scivation-xtend" class="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">
-                Save ₹600
-              </span>
-            </div>
-            <a href="https://wa.me/919876543210?text=Namaskar,%20mala%20Scivation%20XTEND%20BCAA%20(₹1799)%20order%20karaycha%20aahe." 
-               target="_blank"
-               class="btn-red-cta w-full py-2.5 rounded-full font-bold text-xs flex items-center justify-center gap-2">
-              <span>Order on WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Product 5: Fuel One (MuscleBlaze) Alpha Max Whey -->
-        <div class="product-card product-item bg-white rounded-3xl p-5 border border-softBorder flex flex-col justify-between relative" data-category="protein" data-brand="fuel-one">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-700 font-black text-[10px] tracking-wide uppercase border border-orange-200">
-                BEST VALUE WHEY
-              </span>
-              <span class="text-[10px] font-bold text-emerald-600 flex items-center gap-1">● In Stock</span>
-            </div>
-            <div class="h-48 w-full rounded-2xl bg-zinc-50 border border-zinc-100 flex items-center justify-center p-3 mb-4">
-              <img src="./assets/whey-isolate-bottle.jpg" alt="Fuel One Alpha Max Whey" class="h-44 object-contain">
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-1 text-[11px] text-amber-500 font-bold">
-                <span>★★★★★</span>
-                <span class="text-zinc-400 text-[10px]">(195 reviews)</span>
-              </div>
-              <h4 class="font-extrabold text-sm sm:text-base text-zinc-900 leading-snug">
-                Fuel One (MuscleBlaze) Alpha Max Whey (1 kg)
-              </h4>
-              <p class="text-xs text-zinc-500 font-marathi">
-                २६g प्रोटीन प्रति स्कूप • ५.७g BCAAs • लॅबडोअर युएसए टेस्टेड
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-zinc-100 text-[10px]">
-              <span class="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 font-medium">Milk Chocolate</span>
-              <span class="px-2 py-0.5 rounded-md bg-orange-50 text-orange-700 font-medium">100% Labdoor Certified</span>
-            </div>
-          </div>
-          <div class="pt-4 mt-4 border-t border-zinc-100">
-            <div class="flex items-baseline justify-between mb-3">
-              <div>
-                <span id="prod-price-fuel-one-alpha-max" class="text-xl font-black text-zinc-900">₹१,५९९</span>
-                <span id="prod-mrp-fuel-one-alpha-max" class="text-xs text-zinc-400 line-through ml-1.5">₹२,०९९</span>
-              </div>
-              <span id="prod-saving-fuel-one-alpha-max" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
-                Save ₹500
-              </span>
-            </div>
-            <a href="https://wa.me/919876543210?text=Namaskar,%20mala%20Fuel%20One%20Alpha%20Max%20Whey%20(₹1599)%20order%20karaycha%20aahe." 
-               target="_blank"
-               class="btn-red-cta w-full py-2.5 rounded-full font-bold text-xs flex items-center justify-center gap-2">
-              <span>Order on WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Product 6: Venky's Nutrition Albumen Plus -->
-        <div class="product-card product-item bg-white rounded-3xl p-5 border border-sky-200 flex flex-col justify-between relative" data-category="protein" data-brand="venkys">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 font-black text-[10px] tracking-wide uppercase border border-sky-200">
-                PURE EGG PROTEIN
-              </span>
-              <span class="text-[10px] font-bold text-emerald-600 flex items-center gap-1">● In Stock</span>
-            </div>
-            <div class="h-48 w-full rounded-2xl bg-sky-50/30 border border-sky-100 flex items-center justify-center p-3 mb-4">
-              <img src="./assets/whey-isolate-bottle.jpg" alt="Venky's Nutrition Albumen Plus" class="h-44 object-contain">
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-1 text-[11px] text-amber-500 font-bold">
-                <span>★★★★★</span>
-                <span class="text-zinc-400 text-[10px]">(145 reviews)</span>
-              </div>
-              <h4 class="font-extrabold text-sm sm:text-base text-zinc-900 leading-snug">
-                Venky's Nutrition Albumen Plus (1 kg)
-              </h4>
-              <p class="text-xs text-zinc-500 font-marathi">
-                १००% प्युअर एग्ग अल्ब्युमिन • लॅक्टोज-फ्री • २४.५g प्रोटीन
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-zinc-100 text-[10px]">
-              <span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 font-medium">Lactose Intolerant Friendly</span>
-              <span class="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 font-medium">Chocolate</span>
-            </div>
-          </div>
-          <div class="pt-4 mt-4 border-t border-zinc-100">
-            <div class="flex items-baseline justify-between mb-3">
-              <div>
-                <span id="prod-price-venkys-albumen-plus" class="text-xl font-black text-zinc-900">₹१,४९९</span>
-                <span id="prod-mrp-venkys-albumen-plus" class="text-xs text-zinc-400 line-through ml-1.5">₹१,८९९</span>
-              </div>
-              <span id="prod-saving-venkys-albumen-plus" class="text-xs font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded">
-                Save ₹400
-              </span>
-            </div>
-            <a href="https://wa.me/919876543210?text=Namaskar,%20mala%20Venky's%20Albumen%20Plus%20(₹1499)%20order%20karaycha%20aahe." 
-               target="_blank"
-               class="btn-red-cta w-full py-2.5 rounded-full font-bold text-xs flex items-center justify-center gap-2">
-              <span>Order on WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Product 7: Ronnie Coleman Pro-Antium -->
-        <div class="product-card product-item bg-white rounded-3xl p-5 border border-softBorder flex flex-col justify-between relative" data-category="protein" data-brand="ronnie-coleman">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 font-black text-[10px] tracking-wide uppercase border border-red-200">
-                8X MR. OLYMPIA
-              </span>
-              <span class="text-[10px] font-bold text-emerald-600 flex items-center gap-1">● In Stock</span>
-            </div>
-            <div class="h-48 w-full rounded-2xl bg-zinc-50 border border-zinc-100 flex items-center justify-center p-3 mb-4">
-              <img src="./assets/whey-isolate-bottle.jpg" alt="Ronnie Coleman Signature Series Pro-Antium" class="h-44 object-contain">
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-1 text-[11px] text-amber-500 font-bold">
-                <span>★★★★★</span>
-                <span class="text-zinc-400 text-[10px]">(210 reviews)</span>
-              </div>
-              <h4 class="font-extrabold text-sm sm:text-base text-zinc-900 leading-snug">
-                Ronnie Coleman Pro-Antium (5.6 lbs / 2.5 kg)
-              </h4>
-              <p class="text-xs text-zinc-500 font-marathi">
-                ३०g प्रोटीन • रियल कुकी पीसेस • ५g क्रिएटिन • SSNC Verified
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-zinc-100 text-[10px]">
-              <span class="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 font-medium">Double Chocolate Cookie Crunch</span>
-              <span class="px-2 py-0.5 rounded-md bg-red-50 text-red-700 font-medium">SSNC Import</span>
-            </div>
-          </div>
-          <div class="pt-4 mt-4 border-t border-zinc-100">
-            <div class="flex items-baseline justify-between mb-3">
-              <div>
-                <span id="prod-price-rcss-pro-antium" class="text-xl font-black text-zinc-900">₹४,७९९</span>
-                <span id="prod-mrp-rcss-pro-antium" class="text-xs text-zinc-400 line-through ml-1.5">₹६,२९९</span>
-              </div>
-              <span id="prod-saving-rcss-pro-antium" class="text-xs font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">
-                Save ₹1,500
-              </span>
-            </div>
-            <a href="https://wa.me/919876543210?text=Namaskar,%20mala%20Ronnie%20Coleman%20Pro-Antium%20(₹4799)%20order%20karaycha%20aahe." 
-               target="_blank"
-               class="btn-red-cta w-full py-2.5 rounded-full font-bold text-xs flex items-center justify-center gap-2">
-              <span>Order on WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Product 8: GNC Pro Performance 100% Whey -->
-        <div class="product-card product-item bg-white rounded-3xl p-5 border border-softBorder flex flex-col justify-between relative" data-category="protein" data-brand="gnc">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 font-black text-[10px] tracking-wide uppercase border border-rose-200">
-                US HERITAGE WHEY
-              </span>
-              <span class="text-[10px] font-bold text-emerald-600 flex items-center gap-1">● In Stock</span>
-            </div>
-            <div class="h-48 w-full rounded-2xl bg-zinc-50 border border-zinc-100 flex items-center justify-center p-3 mb-4">
-              <img src="./assets/whey-isolate-bottle.jpg" alt="GNC Pro Performance 100% Whey" class="h-44 object-contain">
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-1 text-[11px] text-amber-500 font-bold">
-                <span>★★★★★</span>
-                <span class="text-zinc-400 text-[10px]">(320 reviews)</span>
-              </div>
-              <h4 class="font-extrabold text-sm sm:text-base text-zinc-900 leading-snug">
-                GNC Pro Performance 100% Whey (2 kg / 4.4 lbs)
-              </h4>
-              <p class="text-xs text-zinc-500 font-marathi">
-                २४g १००% व्हे • ५.५g BCAAs • DigeZyme® • Guardian अधिकृत
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-zinc-100 text-[10px]">
-              <span class="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 font-medium">Chocolate Fudge</span>
-              <span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 font-medium">Guardian Auth</span>
-            </div>
-          </div>
-          <div class="pt-4 mt-4 border-t border-zinc-100">
-            <div class="flex items-baseline justify-between mb-3">
-              <div>
-                <span id="prod-price-gnc-pro-performance" class="text-xl font-black text-zinc-900">₹३,८९९</span>
-                <span id="prod-mrp-gnc-pro-performance" class="text-xs text-zinc-400 line-through ml-1.5">₹४,९९९</span>
-              </div>
-              <span id="prod-saving-gnc-pro-performance" class="text-xs font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">
-                Save ₹1,100
-              </span>
-            </div>
-            <a href="https://wa.me/919876543210?text=Namaskar,%20mala%20GNC%20Pro%20Performance%20Whey%202kg%20(₹3899)%20order%20karaycha%20aahe." 
-               target="_blank"
-               class="btn-red-cta w-full py-2.5 rounded-full font-bold text-xs flex items-center justify-center gap-2">
-              <span>Order on WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Product 9: Pintola All Natural Peanut Butter -->
-        <div class="product-card product-item bg-white rounded-3xl p-5 border border-yellow-200 flex flex-col justify-between relative" data-category="snacks" data-brand="pintola">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-yellow-50 text-yellow-800 font-black text-[10px] tracking-wide uppercase border border-yellow-200">
-                #1 NATURAL PEANUT BUTTER
-              </span>
-              <span class="text-[10px] font-bold text-emerald-600 flex items-center gap-1">● In Stock</span>
-            </div>
-            <div class="h-48 w-full rounded-2xl bg-yellow-50/30 border border-yellow-100 flex items-center justify-center p-3 mb-4">
-              <img src="./assets/creatine-jar.jpg" alt="Pintola All Natural High-Protein Peanut Butter" class="h-44 object-contain">
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-1 text-[11px] text-amber-500 font-bold">
-                <span>★★★★★</span>
-                <span class="text-zinc-400 text-[10px]">(650+ reviews)</span>
-              </div>
-              <h4 class="font-extrabold text-sm sm:text-base text-zinc-900 leading-snug">
-                Pintola High-Protein Peanut Butter (1 kg)
-              </h4>
-              <p class="text-xs text-zinc-500 font-marathi">
-                ३०g प्रोटीन • १००% रोस्टेड शेंगदाणे • ०g साखर • ०g पाम ऑईल
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-zinc-100 text-[10px]">
-              <span class="px-2 py-0.5 rounded-md bg-yellow-50 text-yellow-800 font-medium">Dark Chocolate Crunchy</span>
-              <span class="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 font-medium">All Natural</span>
-            </div>
-          </div>
-          <div class="pt-4 mt-4 border-t border-zinc-100">
-            <div class="flex items-baseline justify-between mb-3">
-              <div>
-                <span id="prod-price-pintola-peanut-butter" class="text-xl font-black text-zinc-900">₹४४९</span>
-                <span id="prod-mrp-pintola-peanut-butter" class="text-xs text-zinc-400 line-through ml-1.5">₹५९९</span>
-              </div>
-              <span id="prod-saving-pintola-peanut-butter" class="text-xs font-bold text-yellow-800 bg-yellow-50 px-2 py-0.5 rounded">
-                Save ₹150
-              </span>
-            </div>
-            <a href="https://wa.me/919876543210?text=Namaskar,%20mala%20Pintola%20Peanut%20Butter%201kg%20(₹449)%20order%20karaycha%20aahe." 
-               target="_blank"
-               class="btn-red-cta w-full py-2.5 rounded-full font-bold text-xs flex items-center justify-center gap-2">
-              <span>Order on WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Product 10: The Protein Company 100% Whey Isolate -->
-        <div class="product-card product-item bg-white rounded-3xl p-5 border border-softBorder flex flex-col justify-between relative" data-category="protein" data-brand="the-protein-co">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-brandRed font-black text-[10px] tracking-wide uppercase border border-rose-200">
-                STORE EXCLUSIVE
-              </span>
-              <span class="text-[10px] font-bold text-emerald-600 flex items-center gap-1">● In Stock</span>
-            </div>
-            <div class="h-48 w-full rounded-2xl bg-zinc-50 border border-zinc-100 flex items-center justify-center p-3 mb-4">
-              <img src="./assets/whey-isolate-bottle.jpg" alt="The Protein Company 100% Whey Isolate" class="h-44 object-contain">
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-1 text-[11px] text-amber-500 font-bold">
-                <span>★★★★★</span>
-                <span class="text-zinc-400 text-[10px]">(184 reviews)</span>
-              </div>
-              <h4 class="font-extrabold text-sm sm:text-base text-zinc-900 leading-snug">
-                The Protein Company 100% Whey Isolate (2 kg)
-              </h4>
-              <p class="text-xs text-zinc-500 font-marathi">
-                २७g प्रोटीन • ५.५g BCAAs • ०% भेसळ • DigeZyme®
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-zinc-100 text-[10px]">
-              <span class="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 font-medium">Rich Chocolate</span>
-              <span class="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 font-medium">Malai Kulfi</span>
-            </div>
-          </div>
-          <div class="pt-4 mt-4 border-t border-zinc-100">
-            <div class="flex items-baseline justify-between mb-3">
-              <div>
-                <span id="prod-price-the-protein-co-isolate" class="text-xl font-black text-zinc-900">₹२,४९९</span>
-                <span id="prod-mrp-the-protein-co-isolate" class="text-xs text-zinc-400 line-through ml-1.5">₹३,२९९</span>
-              </div>
-              <span id="prod-saving-the-protein-co-isolate" class="text-xs font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded">
-                Save ₹800
-              </span>
-            </div>
-            <a href="https://wa.me/919876543210?text=Namaskar,%20mala%20The%20Protein%20Company%20Whey%20Isolate%20(₹2499)%20order%20karaycha%20aahe." 
-               target="_blank"
-               class="btn-red-cta w-full py-2.5 rounded-full font-bold text-xs flex items-center justify-center gap-2">
-              <span>Order on WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Product 11: The Protein Company Pro Athlete Strength Stack -->
-        <div class="product-card product-item bg-white rounded-3xl p-5 border-2 border-brandRed/40 shadow-sm flex flex-col justify-between relative" data-category="stack" data-brand="the-protein-co">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-brandRed text-white font-black text-[10px] tracking-wide uppercase">
-                🔥 POPULAR BUNDLE
-              </span>
-              <span class="text-[10px] font-bold text-emerald-600 flex items-center gap-1">● In Stock</span>
-            </div>
-            <div class="h-48 w-full rounded-2xl bg-zinc-50 border border-zinc-100 flex items-center justify-center p-3 mb-4">
-              <img src="./assets/protein-hero-lineup.jpg" alt="The Protein Company Pro Strength Stack" class="h-44 object-contain">
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-1 text-[11px] text-amber-500 font-bold">
-                <span>★★★★★</span>
-                <span class="text-zinc-400 text-[10px]">(96 reviews)</span>
-              </div>
-              <h4 class="font-extrabold text-sm sm:text-base text-zinc-900 leading-snug">
-                The Protein Company Pro Strength Stack
-              </h4>
-              <p class="text-xs text-zinc-500 font-marathi">
-                व्हे प्रोटीन (2kg) + क्रिएटिन (250g) + फ्री शेकर कप!
-              </p>
-            </div>
-            <div class="mt-3 pt-3 border-t border-zinc-100 flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-lg">
-              <span>🎁</span>
-              <span>मोफत: 1x 700ml जिम शेकर कप</span>
-            </div>
-          </div>
-          <div class="pt-4 mt-4 border-t border-zinc-100">
-            <div class="flex items-baseline justify-between mb-3">
-              <div>
-                <span id="prod-price-athlete-stack" class="text-xl font-black text-zinc-900">₹३,४९९</span>
-                <span id="prod-mrp-athlete-stack" class="text-xs text-zinc-400 line-through ml-1.5">₹४,५९९</span>
-              </div>
-              <span id="prod-saving-athlete-stack" class="text-xs font-bold text-brandRed bg-rose-50 px-2 py-0.5 rounded">
-                Save ₹1,100
-              </span>
-            </div>
-            <a href="https://wa.me/919876543210?text=Namaskar,%20mala%20The%20Protein%20Company%20Pro%20Strength%20Stack%20(₹3499)%20order%20karaycha%20aahe." 
-               target="_blank"
-               class="btn-red-cta w-full py-2.5 rounded-full font-bold text-xs flex items-center justify-center gap-2">
-              <span>Order on WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- Product 12: The Protein Company Micronized Creapure Creatine -->
-        <div class="product-card product-item bg-white rounded-3xl p-5 border border-softBorder flex flex-col justify-between relative" data-category="strength" data-brand="the-protein-co">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-full bg-zinc-100 text-zinc-800 font-black text-[10px] tracking-wide uppercase border border-zinc-200">
-                ⚡ POWER BOOSTER
-              </span>
-              <span class="text-[10px] font-bold text-emerald-600 flex items-center gap-1">● In Stock</span>
-            </div>
-            <div class="h-48 w-full rounded-2xl bg-zinc-50 border border-zinc-100 flex items-center justify-center p-3 mb-4">
-              <img src="./assets/creatine-jar.jpg" alt="The Protein Company Micronized Creapure Creatine" class="h-44 object-contain">
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center gap-1 text-[11px] text-amber-500 font-bold">
-                <span>★★★★★</span>
-                <span class="text-zinc-400 text-[10px]">(112 reviews)</span>
-              </div>
-              <h4 class="font-extrabold text-sm sm:text-base text-zinc-900 leading-snug">
-                The Protein Company Micronized Creatine
-              </h4>
-              <p class="text-xs text-zinc-500 font-marathi">
-                १००% अल्ट्रा-प्युअर मोनोहायड्रेट (२५०g / ८३ सर्व्हिंग्स)
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-zinc-100 text-[10px]">
-              <span class="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 font-medium">Zero Fillers</span>
-              <span class="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-700 font-medium">Creapure® Tested</span>
-            </div>
-          </div>
-          <div class="pt-4 mt-4 border-t border-zinc-100">
-            <div class="flex items-baseline justify-between mb-3">
-              <div>
-                <span id="prod-price-the-protein-co-creatine" class="text-xl font-black text-zinc-900">₹७९९</span>
-                <span id="prod-mrp-the-protein-co-creatine" class="text-xs text-zinc-400 line-through ml-1.5">₹१,१९९</span>
-              </div>
-              <span id="prod-saving-the-protein-co-creatine" class="text-xs font-bold text-zinc-700 bg-zinc-100 px-2 py-0.5 rounded">
-                Save ₹400
-              </span>
-            </div>
-            <a href="https://wa.me/919876543210?text=Namaskar,%20mala%20The%20Protein%20Company%20Micronized%20Creatine%20(₹799)%20order%20karaycha%20aahe." 
-               target="_blank"
-               class="btn-red-cta w-full py-2.5 rounded-full font-bold text-xs flex items-center justify-center gap-2">
-              <span>Order on WhatsApp</span>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= 7. BATCH CODE AUTHENTICITY VERIFIER ================= -->
-  <section id="verify" class="py-12 bg-white border-t border-b border-softBorder">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="rounded-3xl p-6 sm:p-10 bg-brandCream/80 border border-zinc-200 text-center space-y-4">
-        <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-xl shadow-xs">
-          🛡️
-        </div>
-
-        <div>
-          <span class="text-[11px] font-black tracking-widest text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200 uppercase">
-            VERIFY YOUR SUPPLEMENT
-          </span>
-          <h3 class="text-2xl sm:text-3xl font-black text-brandDark mt-2">
-            डब्यावरील बॅच कोड तपासा (Authenticity Check)
-          </h3>
-          <p class="text-xs text-zinc-500 max-w-lg mx-auto font-marathi mt-1">
-            प्रत्येक डब्यावर अधिकृत इम्पोर्टरचा स्क्रॅच कोड किंवा बॅच क्रमांक असतो. भेसळमुक्त असण्याची १००% खात्री करण्यासाठी खाली कोड टाका.
-          </p>
-        </div>
-
-        <!-- Verification Form -->
-        <div class="max-w-md mx-auto flex flex-col sm:flex-row gap-2 pt-2">
-          <input type="text" 
-                 id="batchCodeInput" 
-                 value="PHN-2026-KLH" 
-                 placeholder="उदा. PHN-2026-KLH"
-                 class="flex-1 px-4 py-3 rounded-full bg-white border border-zinc-300 focus:outline-none focus:border-zinc-800 text-xs font-mono uppercase text-center sm:text-left">
-          
-          <button onclick="runVerification()" 
-                  id="verifyBtn" 
-                  class="btn-red-cta px-6 py-3 rounded-full font-extrabold text-xs tracking-wider shrink-0">
-            तपासा (Verify Now)
-          </button>
-        </div>
-
-        <!-- Verification Result Box -->
-        <div id="verifyResult" class="hidden max-w-md mx-auto p-4 rounded-2xl bg-white border border-emerald-200 text-left space-y-2 shadow-xs text-xs mt-4">
-          <div class="flex items-center gap-2 text-emerald-700 font-extrabold text-sm pb-1 border-b border-emerald-100">
-            <span>✓ १००% ओरिजिनल प्रमाणित (AUTHENTIC BATCH)</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2 text-[11px] text-zinc-600 pt-1">
-            <div><strong>Product:</strong> Whey Isolate 2kg</div>
-            <div><strong>Importer:</strong> Glanbia / Bright Auth</div>
-            <div><strong>Lab Purity:</strong> 98.4% Protein Verified</div>
-            <div><strong>Expiry:</strong> Dec 2028 (Fresh Batch)</div>
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= 8. VIP ATHLETES CLUB & NEWSLETTER (RUN IMAGE 1 STYLE) ================= -->
-  <section class="py-14 sm:py-20 bg-brandCream border-b border-softBorder">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        
-        <!-- Left Column: Brand Statement -->
-        <div class="lg:col-span-6 space-y-4">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-brandRed"></span>
-            <span class="font-display font-extrabold text-lg text-brandDark tracking-tight">THE PROTEIN COMPANY</span>
-          </div>
-          <p class="text-xs sm:text-sm text-zinc-600 leading-relaxed font-marathi">
-            आम्ही कोल्हापूर व गारगोटी भागातील खेळाडू, कुस्तीगीर व बॉडीबिल्डर्ससाठी उच्च दर्जाचे, सुरक्षित व पोषणयुक्त सप्लीमेंट्स उपलब्ध करून दिले आहेत. स्वच्छ पोषण, योग्य मार्गदर्शन आणि पारदर्शकता हीच आमची ओळख आहे.
-          </p>
-          <div class="flex items-center gap-3 pt-2 text-zinc-400 text-xs">
-            <span class="hover:text-black cursor-pointer">Instagram</span> • 
-            <span class="hover:text-black cursor-pointer">Facebook</span> • 
-            <span class="hover:text-black cursor-pointer">WhatsApp Community</span>
-          </div>
-        </div>
-
-        <!-- Right Column: Sign Up VIP Discount Box (RUN Style) -->
-        <div class="lg:col-span-6 bg-white p-6 sm:p-8 rounded-3xl border border-zinc-200 shadow-sm space-y-4">
-          <div>
-            <span class="text-[10px] font-black uppercase text-brandRed tracking-widest">EXCLUSIVE DISCOUNT</span>
-            <h3 class="text-xl sm:text-2xl font-black text-brandDark tracking-tight mt-1">
-              SIGN UP TO OUR WHATSAPP VIP CLUB AND GET 7% OFF YOUR FIRST ORDER
-            </h3>
-          </div>
-
-          <form onsubmit="handleVipSignup(event)" class="flex flex-col sm:flex-row gap-2">
-            <input type="tel" 
-                   id="vipPhoneInput" 
-                   required 
-                   placeholder="Enter your WhatsApp number..." 
-                   class="flex-1 px-4 py-3 rounded-full bg-zinc-50 border border-zinc-200 text-xs focus:bg-white focus:border-zinc-800 focus:outline-none">
-            
-            <button type="submit" 
-                    class="btn-red-cta px-6 py-3 rounded-full font-bold text-xs shrink-0 flex items-center justify-center gap-2">
-              <span>SIGN UP</span>
-              <span>➔</span>
-            </button>
-          </form>
-
-          <p class="text-[11px] text-zinc-400 font-marathi">
-            *नो स्पॅम. फक्त थेट डिस्काउंट कूपन आणि नवीन स्टॉक अलर्ट्स तुमच्या व्हॉट्सॲपवर मिळतील.
-          </p>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= 9. STORE LOCATION & CONTACT ================= -->
-  <section id="store-info" class="py-12 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="rounded-3xl p-8 bg-zinc-900 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-sm">
-        
-        <div class="space-y-3 text-left">
-          <div class="flex items-center gap-2">
-            <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Retail Store Open Daily</span>
-          </div>
-          <h3 class="text-2xl sm:text-3xl font-black tracking-tight">
-            Visit Our Store in Gargoti, Kolhapur
-          </h3>
-          <p class="text-xs sm:text-sm text-zinc-300 font-marathi max-w-xl">
-            📍 हिंद तारा कॉम्प्लेक्स, साई मंदिराजवळ, गारगोटी, ता. भुदरगड, जि. कोल्हापूर - ४१६२०९.<br>
-            ⏰ दुकान उघडे असण्याची वेळ: सकाळी ९:०० ते रात्री ९:०० (सोमवार ते रविवार).
-          </p>
-        </div>
-
-        <div class="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full sm:w-auto">
-          <a href="https://wa.me/919876543210?text=Namaskar,%20mala%20store%20location%20pathva." 
-             target="_blank"
-             class="btn-red-cta w-full sm:w-auto px-6 py-3 rounded-full font-bold text-xs text-center flex items-center justify-center gap-2">
-            <span>Get Location on WhatsApp</span>
-            <span>📍</span>
-          </a>
-          
-          <a href="tel:+919876543210" 
-             class="w-full sm:w-auto px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs text-center transition-colors">
-            Call: +91 9876543210
-          </a>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ================= 10. CLEAN FOOTER (RUN IMAGE 1 STYLE) ================= -->
-  <footer class="bg-brandCream pt-12 pb-8 border-t border-softBorder text-zinc-500 text-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Quick Links Row (Directly from RUN Screenshot) -->
-      <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 pb-8 border-b border-zinc-200 text-[11px] font-medium text-zinc-600">
-        <a href="#products" class="hover:text-black transition-colors">Track Your Order</a>
-        <a href="#verify" class="hover:text-black transition-colors">Return/Exchange</a>
-        <a href="#verify" class="hover:text-black transition-colors">Verify Your Product</a>
-        <a href="https://wa.me/919876543210?text=Wholesale%20Inquiry" target="_blank" class="hover:text-black transition-colors">Become A Dealer</a>
-        <a href="#store-info" class="hover:text-black transition-colors">Terms Of Service</a>
-        <a href="#store-info" class="hover:text-black transition-colors">Privacy Policy</a>
-        <a href="#store-info" class="hover:text-black transition-colors">Disclaimer</a>
-        <a href="#store-info" class="hover:text-black transition-colors">Contact Us</a>
-        <a href="#home" class="hover:text-black transition-colors">About Us</a>
-      </div>
-
-      <!-- Giant Brand Typography Watermark (RUN Style) -->
-      <div class="py-10 text-center select-none overflow-hidden">
-        <h2 class="text-4xl sm:text-7xl lg:text-8xl font-black text-zinc-300 tracking-tighter uppercase font-display leading-none hover:text-zinc-400 transition-colors">
-          THE PROTEIN COMPANY
+        <h2 class="display" style="font-size:clamp(36px,5vw,56px);color:#09090b;margin-top:6px;text-transform:uppercase;">
+          Upgrade Your Daily Stack.
         </h2>
       </div>
 
-      <!-- Copyright & Local Pride -->
-      <div class="pt-6 border-t border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-zinc-400">
-        <div>
-          © 2026 The Protein Company (Gargoti). All rights reserved.
+      <div class="act4-watermark display" aria-hidden="true">THE PROTEIN COMPANY</div>
+
+      <div class="act4-trio" id="act4Trio">
+        <div class="jar-unit" style="width:142px;margin-right:-16px;z-index:10;filter:drop-shadow(0 18px 24px rgba(15,23,42,0.18));transform:rotateZ(-7deg);">
+          <img src="./assets/tpc_blank_jar_3d.png" alt="BCAA 7G Jar">
+          <div class="jar-label" style="background:linear-gradient(135deg,#082f49,#0284c7);border:1px solid #38bdf8;">
+            <div class="display" style="font-size:15px;color:#ffffff;">BCAA<br><span style="color:#67e8f9;">7G</span></div>
+          </div>
         </div>
-        <div>
-          Authentic Nutrition for Active Lifestyles • Gargoti, Kolhapur
+        <div style="width:208px;z-index:20;filter:drop-shadow(0 26px 34px rgba(15,23,42,0.24));">
+          <img src="./assets/tpc_whey_tub_3d.png" alt="Whey Isolate Flagship" style="width:100%;display:block;">
+        </div>
+        <div class="jar-unit" style="width:142px;margin-left:-16px;z-index:10;filter:drop-shadow(0 18px 24px rgba(15,23,42,0.18));transform:rotateZ(7deg);">
+          <img src="./assets/tpc_blank_jar_3d.png" alt="Multivitamin Jar">
+          <div class="jar-label" style="background:linear-gradient(135deg,#022c22,#059669);border:1px solid #34d399;">
+            <div class="display" style="font-size:13px;color:#ffffff;">MULTI<br><span style="color:#fbbf24;">VITAMIN</span></div>
+          </div>
         </div>
       </div>
 
+      <!-- Authorized Global & Indian Brand Selector -->
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:20px;">
+        <div>
+          <h3 class="display" style="font-size:24px;color:#09090b;">OFFICIAL IMPORTER STOCKISTS — CLICK ANY BRAND TO FILTER</h3>
+        </div>
+        <button type="button" id="resetFiltersBtn" style="padding:7px 14px;border-radius:999px;border:1px solid #cbd5e1;background:#ffffff;color:#09090b;font-size:11px;font-weight:800;">
+          Show All Brands ✕
+        </button>
+      </div>
+
+      <div id="brandsGrid" class="brand-grid"></div>
+
+      <!-- Category & Search Filter Controls -->
+      <div id="products" class="catalog-controls">
+        <div class="cat-pills" id="categoryPills">
+          <button type="button" class="cat-pill active" data-cat="all">All Supplements</button>
+          <button type="button" class="cat-pill" data-cat="protein">Whey Proteins</button>
+          <button type="button" class="cat-pill" data-cat="preworkout">Pre-Workout</button>
+          <button type="button" class="cat-pill" data-cat="bcaa">BCAAs</button>
+          <button type="button" class="cat-pill" data-cat="strength">Creatine</button>
+          <button type="button" class="cat-pill" data-cat="stack">Stacks</button>
+          <button type="button" class="cat-pill" data-cat="snacks">Peanut Butter</button>
+        </div>
+        <input type="search" id="productSearchInput" class="search-input" placeholder="Search ON, Nitro-Tech, C4, Pintola..." aria-label="Search supplements">
+      </div>
+
+      <!-- Live Offer Catalog (Hydrated from site_data.json / Admin localStorage) -->
+      <div id="productsGrid" class="products-grid"></div>
+    </div>
+  </section>
+
+  <!-- ================= ACT 5: GARGOTI AUTHENTICITY VAULT & TOOLS ================= -->
+  <section id="act5">
+    <div class="grid-bg"></div>
+    <div class="container">
+      <div class="vault-grid">
+        <div>
+          <div class="mono" style="font-size:10.5px;letter-spacing:0.2em;color:#10b981;font-weight:800;">
+            100% OFFICIAL IMPORTER CERTIFIED · GARGOTI
+          </div>
+          <h2 class="display" style="font-size:clamp(38px,5vw,56px);line-height:0.98;margin-top:10px;text-transform:uppercase;">
+            Zero Fake<br>Supplements.<br><span style="color:#fbbf24;">Ever.</span>
+          </h2>
+
+          <div style="margin-top:24px;display:flex;flex-direction:column;gap:12px;">
+            <div style="padding:14px 16px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(16,185,129,0.35);">
+              <div style="font-size:13.5px;font-weight:800;color:#6ee7b7;">✓ Scan Scratch Codes Before Paying</div>
+              <div style="font-size:12.5px;color:#a1a1aa;margin-top:3px;">Glanbia, MusclePro, Bright Commodities &amp; SSNC official batch verification.</div>
+            </div>
+            <div style="padding:14px 16px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(251,191,36,0.35);">
+              <div style="font-size:13.5px;font-weight:800;color:#fde68a;">✓ Live Owner Offer Prices Updated Directly</div>
+              <div style="font-size:12.5px;color:#a1a1aa;margin-top:3px;">Owner manages daily store rates via <code>admin.html</code> synced to <code>site_data.json</code>.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-wrap">
+          <div class="bento-card" style="min-height:360px;">
+            <img src="./assets/tpc_craft_obsidian.jpg" alt="Olympic Weight Plates and Whey Tub" style="width:100%;height:100%;object-fit:cover;display:block;">
+            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.82),transparent 48%);"></div>
+            <div style="position:absolute;bottom:16px;left:16px;">
+              <div class="mono" style="font-size:9.5px;color:#fbbf24;font-weight:800;">LAB VERIFIED PURITY</div>
+              <div style="font-size:14.5px;font-weight:800;">Whey · Creatine · Vitamins</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="bento-card" style="height:245px;">
+              <img src="./assets/tpc_bento_gym.jpg" alt="Brushed Steel Dumbbells and Shaker" style="width:100%;height:100%;object-fit:cover;display:block;">
+              <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.82),transparent 52%);"></div>
+              <div style="position:absolute;bottom:14px;left:18px;">
+                <div class="mono" style="font-size:9.5px;color:#67e8f9;font-weight:800;">SAME-DAY PICKUP</div>
+                <div style="font-size:14.5px;font-weight:800;">Bhudargad &amp; Kolhapur</div>
+              </div>
+            </div>
+
+            <a id="bentoWaBtn" href="https://wa.me/919876543210?text=Namaskar%20The%20Protein%20Company%2C%20mala%20original%20supplements%20order%20karayche%20aahet." target="_blank" rel="noopener noreferrer" style="padding:18px;border-radius:20px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.45);display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div>
+                <div class="display" style="font-size:16px;color:#ffffff;">THE PROTEIN CO.</div>
+                <div class="mono" style="font-size:9.5px;color:#6ee7b7;margin-top:2px;">DIRECT WHATSAPP ORDER</div>
+              </div>
+              <span style="padding:8px 14px;border-radius:999px;background:#10b981;color:#052e16;font-weight:900;font-size:11px;">CHAT NOW ↗</span>
+            </a>
+          </div>
+
+          <div class="seal-float" style="position:absolute;left:50%;top:22%;transform:translate(-50%,-50%);width:104px;height:104px;z-index:20;pointer-events:none;">
+            <svg viewBox="0 0 120 120" width="104" height="104">
+              <circle cx="60" cy="60" r="56" fill="rgba(7,8,12,0.95)" stroke="#10b981" stroke-width="2"/>
+              <path id="sealArc" d="M 60,60 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" fill="none"/>
+              <g id="sealSpinSvg">
+                <text fill="#fde68a" font-size="8.2" font-weight="800" letter-spacing="1.45" font-family="Consolas, monospace">
+                  <textPath href="#sealArc" startOffset="0%">100% GENUINE · GARGOTI · KOLHAPUR ·</textPath>
+                </text>
+              </g>
+              <text x="60" y="65" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="800" font-family="Impact, sans-serif">TPC</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Authenticity Verifier & VIP Club -->
+      <div class="tools-grid">
+        <div id="verify" class="glass-panel">
+          <span class="mono" style="font-size:10px;font-weight:800;color:#10b981;letter-spacing:0.16em;">BATCH CODE AUTHENTICITY CHECK</span>
+          <h3 class="display" style="font-size:26px;margin-top:6px;">डब्यावरील बॅच कोड तपासा</h3>
+          <p style="font-size:12.5px;color:#a1a1aa;margin-top:6px;">
+            प्रत्येक डब्यावर अधिकृत इम्पोर्टरचा स्क्रॅच कोड असतो. खात्री करण्यासाठी सॅम्पल कोड टाकून पहा:
+          </p>
+          <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
+            <input type="text" id="batchCodeInput" value="TPC-2026-KLH" style="flex:1;min-width:170px;padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:#07080c;color:#ffffff;font-family:var(--font-mono);font-size:12px;">
+            <button type="button" id="verifyBtn" class="btn-primary" style="padding:11px 20px;">Verify Batch ✓</button>
+          </div>
+          <div id="verifyResult" style="display:none;margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);font-size:12px;color:#d1fae5;">
+            <strong style="color:#6ee7b7;">✓ १००% ओरिजिनल प्रमाणित (SAMPLE DEMO CHECK)</strong>
+            <div style="margin-top:4px;color:#a7f3d0;">Official Importer: Glanbia / Bright / MusclePro · Store Verified Fresh Stock</div>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <span class="mono" style="font-size:10px;font-weight:800;color:#fbbf24;letter-spacing:0.16em;">WHATSAPP VIP ATHLETE CLUB</span>
+          <h3 class="display" style="font-size:26px;margin-top:6px;">GET 7% OFF YOUR FIRST ORDER</h3>
+          <p style="font-size:12.5px;color:#a1a1aa;margin-top:6px;">
+            थेट डिस्काउंट कूपन (<code>PROTEINVIP7</code>) आणि नवीन स्टॉक अलर्ट्स व्हॉट्सॲपवर मिळवा.
+          </p>
+          <form id="vipForm" style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;">
+            <input type="tel" id="vipPhoneInput" required placeholder="Enter WhatsApp number..." style="flex:1;min-width:170px;padding:11px 16px;border-radius:999px;border:1px solid rgba(255,255,255,0.2);background:#07080c;color:#ffffff;font-size:12.5px;">
+            <button type="submit" class="btn-primary" style="padding:11px 20px;">Claim 7% Off ➔</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Retail Store Location Box -->
+      <div id="store-info" class="store-card">
+        <div>
+          <div class="mono" style="font-size:10.5px;font-weight:800;color:#10b981;letter-spacing:0.18em;">
+            ● RETAIL STORE OPEN DAILY
+          </div>
+          <h3 class="display" style="font-size:32px;margin-top:6px;">VISIT THE PROTEIN COMPANY — GARGOTI</h3>
+          <p id="storeAddressText" style="font-size:13.5px;color:#e4e4e7;margin-top:8px;">
+            📍 हिंद तारा कॉम्प्लेक्स, साई मंदिराजवळ, गारगोटी, ता. भुदरगड, जि. कोल्हापूर - ४१६२०९.
+          </p>
+          <p id="storeTimingsText" class="mono" style="font-size:12px;color:#fde68a;margin-top:5px;">
+            ⏰ सकाळी ९:०० ते रात्री ९:०० (दररोज चालू)
+          </p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a id="storeMapWaBtn" href="https://wa.me/919876543210?text=Namaskar%2C%20mala%20store%20location%20pathva." target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Get Location on WhatsApp 📍
+          </a>
+          <a id="storeCallBtn" href="tel:+919876543210" class="nav-pill-btn" style="padding:13px 20px;">
+            Call: +91 98765 43210
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.08);">
+        <div style="display:flex;flex-wrap:wrap;gap:18px;">
+          <a href="#act1">Power Hero</a>
+          <a href="#act3">4-Element Lab</a>
+          <a href="#products">All Products</a>
+          <a href="#verify">Verify Batch</a>
+          <a href="#store-info">Gargoti Store</a>
+          <a href="./admin.html" style="color:#fbbf24;font-weight:800;">🔐 Owner Admin Portal</a>
+        </div>
+        <div>100% Authentic Nutrition · Gargoti, Kolhapur</div>
+      </div>
+
+      <div class="footer-watermark display">THE PROTEIN COMPANY</div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:11px;color:#71717a;">
+        <div>© 2026 The Protein Company (Gargoti). Supplements are not intended to diagnose or cure disease.</div>
+        <div>Demo store prices configurable via Owner Portal · WhatsApp for live store confirmation.</div>
+      </div>
     </div>
   </footer>
 
-  <!-- ================= FLOATING WHATSAPP BUTTON ================= -->
-  <a href="https://wa.me/919876543210?text=Namaskar%20The Protein Company%20Nutrition,%20mala%20protein%20offer%20baddal%20mahiti%20havi%20aahe." 
-     target="_blank"
-     aria-label="Chat on WhatsApp" 
-     class="fixed bottom-6 right-6 z-50 w-13 h-13 sm:w-14 sm:h-14 bg-emerald-500 hover:bg-emerald-600 text-white rounded-full flex items-center justify-center shadow-xl hover:scale-105 active:scale-95 transition-all">
-    <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.861.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086.159.058 1.011.477 1.184.564.173.086.289.13.332.202.043.072.043.419-.101.824z"/></svg>
+  <!-- Floating WhatsApp FAB -->
+  <a id="waFab" class="wa-fab" href="https://wa.me/919876543210?text=Namaskar%20The%20Protein%20Company%2C%20mala%20protein%20offer%20baddal%20mahiti%20havi%20aahe." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg width="28" height="28" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.861.173.086.275.072.376-.044.101-.116.433-.506.549-.68.116-.173.231-.145.39-.086.159.058 1.011.477 1.184.564.173.086.289.13.332.202.043.072.043.419-.101.824z"/></svg>
   </a>
 
-  <!-- ================= JAVASCRIPT LOGIC ================= -->
   <script>
-    // 1. Live Countdown Timer (Runs every second)
-    function startCountdown() {
-      const timerEl = document.getElementById('countdownTimer');
-      let totalSeconds = 6 * 3600 + 46 * 60 + 35; // 06h 46m 35s
-      
-      setInterval(() => {
-        if (totalSeconds <= 0) {
-          totalSeconds = 24 * 3600; // Reset
-        }
-        totalSeconds--;
-        
-        const h = Math.floor(totalSeconds / 3600);
-        const m = Math.floor((totalSeconds % 3600) / 60);
-        const s = totalSeconds % 60;
-        
-        const pad = (n) => String(n).padStart(2, '0');
-        if (timerEl) {
-          timerEl.textContent = `${pad(h)}h ${pad(m)}m ${pad(s)}s`;
-        }
-      }, 1000);
-    }
+    // Embedded default fallback matching site_data.json
+    const FALLBACK_SITE_DATA = {
+      store: {
+        name: "The Protein Company",
+        address: "हिंद तारा कॉम्प्लेक्स, साई मंदिराजवळ, गारगोटी, ता. भुदरगड, जि. कोल्हापूर - ४१६२०९",
+        timings: "सकाळी ९:०० ते रात्री ९:०० (दररोज चालू)",
+        whatsapp_number: "919876543210",
+        phone: "+91 98765 43210"
+      },
+      announcement: {
+        text: "↓ PRICE DROP · UP TO 40% OFF STOREWIDE · ON, MUSCLETECH, C4, XTEND & GNC IN STOCK · ENDS TONIGHT!"
+      },
+      brands: [
+        { id: "on", name: "Optimum Nutrition (ON)", badge: "World's #1 Whey", country: "USA", importer: "Glanbia Official Verified", featured_product: "Gold Standard 100% Whey" },
+        { id: "muscletech", name: "MuscleTech", badge: "USA #1 Selling", country: "USA", importer: "MusclePro / Official Auth", featured_product: "Nitro-Tech Whey Gold" },
+        { id: "cellucor", name: "Cellucor (C4)", badge: "#1 Pre-Workout", country: "USA", importer: "Authorized Importer", featured_product: "C4 Original Pre-Workout" },
+        { id: "scivation", name: "Scivation XTEND", badge: "#1 BCAA Global", country: "USA", importer: "Nutrabolt / Bright Auth", featured_product: "XTEND Original BCAA 7G" },
+        { id: "gnc", name: "GNC Live Well", badge: "US Gold Standard", country: "USA", importer: "Guardian Healthcare Official", featured_product: "Pro Performance 100% Whey" },
+        { id: "fuel-one", name: "Fuel One (MuscleBlaze)", badge: "High Protein Indian", country: "India", importer: "Direct Factory / Labdoor Tested", featured_product: "Alpha Max Whey" },
+        { id: "venkys", name: "Venky's Nutrition", badge: "Pure Egg Albumen", country: "India", importer: "Venky's India Official", featured_product: "Albumen Plus Egg Protein" },
+        { id: "ronnie-coleman", name: "Ronnie Coleman (RCSS)", badge: "8x Mr. Olympia", country: "USA", importer: "SSNC / Official Importer", featured_product: "Pro-Antium Multi-Blend" },
+        { id: "bpi-sports", name: "BPI Sports", badge: "Ultra Pure ISO-HD", country: "USA", importer: "Bright Commodities Auth", featured_product: "1 WHEY & Best BCAA" },
+        { id: "kevin-levrone", name: "Kevin Levrone", badge: "Signature Series", country: "EU", importer: "Authorized Indian Importer", featured_product: "DNA Anabolic Mass" },
+        { id: "pintola", name: "Pintola", badge: "#1 Peanut Butter", country: "India", importer: "Direct Manufacturer", featured_product: "High-Protein Peanut Butter" },
+        { id: "asitis-atom", name: "Asitis / ATOM", badge: "Zero Fillers", country: "India", importer: "Clean Nutrition Direct", featured_product: "ATOM Whey Protein" }
+      ],
+      athlete_stack: {
+        title: "The Protein Company Pro Strength Stack",
+        tagline: "अल्ट्रा-प्युअर व्हे, मायक्रोनाईज्ड क्रिएटिन आणि शेकर कॉम्बो!",
+        price: "₹३,४९९",
+        mrp: "₹४,५९९",
+        saving: "बचत ₹१,१००",
+        benefits: [
+          "100% कोल्ड-मायक्रोफिल्टर्ड व्हे (27g Protein per scoop)",
+          "Creapure® मायक्रोनाईज्ड क्रिएटिन (जलद मसल व्हॉल्यूम व ताकद)",
+          "फ्री प्रीमियम जिम शेकर कप कॉम्बो सोबत मोफत!"
+        ]
+      },
+      products: []
+    };
 
-    // 2. Category Live Filter
-    function filterCategory(cat, btn) {
-      document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+    let activeConfig = FALLBACK_SITE_DATA;
+    let activeBrandFilter = null;
+    let activeCatFilter = 'all';
+    let activeSearchQuery = '';
+    let activeElementLock = null;
+    let currentElIdx = 0;
 
-      const items = document.querySelectorAll('.product-item');
-      items.forEach(item => {
-        if (cat === 'all' || item.getAttribute('data-category') === cat) {
-          item.style.display = 'flex';
-        } else {
-          item.style.display = 'none';
+    // =================== 1. REAL-TIME THREE.JS 3D ENGINE ===================
+    let threeCtx = null;
+    (function initThree() {
+      const canvas = document.getElementById('threeCanvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      try {
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: window.innerWidth > 768 });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.25 : 1.75));
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 11;
+
+        window.addEventListener('resize', () => {
+          renderer.setSize(window.innerWidth, window.innerHeight);
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+        });
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+        const keyLight = new THREE.DirectionalLight(0xfff1d6, 1.5);
+        keyLight.position.set(6, 8, 9);
+        scene.add(keyLight);
+
+        const rimRed = new THREE.PointLight(0xff3b5c, 2.4, 24);
+        rimRed.position.set(-7, -3, 6);
+        scene.add(rimRed);
+
+        const rimCyan = new THREE.PointLight(0x22d3ee, 2.2, 24);
+        rimCyan.position.set(7, 4, 5);
+        scene.add(rimCyan);
+
+        function makeCapsule(topHex, botHex, transparentTop) {
+          const grp = new THREE.Group();
+          const mTop = new THREE.MeshStandardMaterial({
+            color: topHex, roughness: 0.14, metalness: 0.25,
+            transparent: Boolean(transparentTop), opacity: transparentTop ? 0.88 : 1.0
+          });
+          const mBot = new THREE.MeshStandardMaterial({ color: botHex, roughness: 0.18, metalness: 0.45 });
+          const r = 0.2, halfLen = 0.24;
+          const c1 = new THREE.Mesh(new THREE.CylinderGeometry(r, r, halfLen, 16), mTop);
+          c1.position.y = halfLen * 0.5;
+          const s1 = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), mTop);
+          s1.position.y = halfLen;
+          const c2 = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.98, r * 0.98, halfLen, 16), mBot);
+          c2.position.y = -halfLen * 0.5;
+          const s2 = new THREE.Mesh(new THREE.SphereGeometry(r * 0.98, 16, 12), mBot);
+          s2.position.y = -halfLen;
+          grp.add(c1, s1, c2, s2);
+          return grp;
+        }
+
+        function makeDumbbell() {
+          const grp = new THREE.Group();
+          const steel = new THREE.MeshStandardMaterial({ color: 0xd4d4d8, metalness: 0.85, roughness: 0.22 });
+          const darkPlate = new THREE.MeshStandardMaterial({ color: 0x18181b, metalness: 0.65, roughness: 0.35 });
+          const goldTrim = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.9, roughness: 0.18 });
+          const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 1.32, 14), steel);
+          bar.rotation.z = Math.PI * 0.5;
+          grp.add(bar);
+          [-0.46, 0.46].forEach((px) => {
+            const p1 = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.12, 20), darkPlate);
+            p1.rotation.z = Math.PI * 0.5;
+            p1.position.x = px;
+            const p2 = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.18, 20), goldTrim);
+            p2.rotation.z = Math.PI * 0.5;
+            p2.position.x = px + (px > 0 ? 0.1 : -0.1);
+            grp.add(p1, p2);
+          });
+          return grp;
+        }
+
+        const isMob = window.innerWidth < 768;
+        const count = isMob ? 12 : 22;
+        const items3D = [];
+        const crystalGeo = new THREE.OctahedronGeometry(0.24, 0);
+        const crystalMat = new THREE.MeshStandardMaterial({ color: 0xbae6fd, metalness: 0.35, roughness: 0.08 });
+        const bcaaGeo = new THREE.SphereGeometry(0.18, 16, 16);
+        const bcaaMatCyan = new THREE.MeshStandardMaterial({ color: 0x06b6d4, metalness: 0.4, roughness: 0.12, emissive: 0x0891b2, emissiveIntensity: 0.35 });
+        const bcaaMatPink = new THREE.MeshStandardMaterial({ color: 0xf43f5e, metalness: 0.4, roughness: 0.12, emissive: 0xbe123c, emissiveIntensity: 0.3 });
+
+        for (let i = 0; i < count; i++) {
+          let mesh, kind;
+          if (i % 4 === 0) {
+            kind = 'multi';
+            mesh = makeCapsule(i % 8 === 0 ? 0xf59e0b : 0x10b981, 0xfef3c7, i % 8 === 0);
+          } else if (i % 4 === 1) {
+            kind = 'creatine';
+            mesh = new THREE.Mesh(crystalGeo, crystalMat);
+          } else if (i % 4 === 2) {
+            kind = 'bcaa';
+            mesh = new THREE.Mesh(bcaaGeo, i % 8 === 2 ? bcaaMatCyan : bcaaMatPink);
+          } else {
+            kind = 'dumbbell';
+            mesh = makeDumbbell();
+            mesh.scale.setScalar(0.55);
+          }
+
+          const angle = (i / count) * Math.PI * 2 + (i % 3) * 0.3;
+          const radX = 3.6 + (i % 3) * 1.1;
+          const radY = 1.9 + ((i * 5) % 4) * 0.5;
+          const basePos = new THREE.Vector3(Math.cos(angle) * radX + 1.0, Math.sin(angle) * radY, -2.8 + (i % 4) * 0.9);
+          mesh.position.copy(basePos);
+          scene.add(mesh);
+
+          items3D.push({
+            mesh, kind, basePos,
+            rx: (i % 5 + 1) * 0.5,
+            ry: ((i + 2) % 4 + 1) * 0.65,
+            rz: ((i + 1) % 3 + 1) * 0.45,
+            phase: i * 0.85
+          });
+        }
+        threeCtx = { renderer, scene, camera, items3D, canvas };
+      } catch (e) {
+        console.warn('WebGL overlay skipped:', e);
+      }
+    })();
+
+    // =================== 2. ACT 3 MATRIX CONFIGURATION ===================
+    const MATRIX_ELEMENTS = [
+      {
+        eye: 'ELEMENT 01 / 04 · MUSCLE PROTEIN SYNTHESIS',
+        title: '27G WHEY<br>ISOLATE BLAST',
+        desc: 'Cold-microfiltered whey isolate drops straight into action—zero bloat with DigeZyme® digestive enzymes for fastest post-workout recovery.',
+        col: '#f59e0b',
+        aura: 'radial-gradient(circle at 72% 50%, rgba(245,158,11,0.22) 0%, transparent 65%)',
+        bar: 'linear-gradient(90deg, #f59e0b, #ff5a00)',
+        pct: '25%', txt: 'WHEY 27G · RAPID ABSORB'
+      },
+      {
+        eye: 'ELEMENT 02 / 04 · INTRA-WORKOUT HYDRATION',
+        title: '7G BCAA 2:1:1<br>HYDRO BLAST',
+        desc: 'Halt muscle breakdown mid-set with instantized Branched-Chain Amino Acids and glacier electrolytes for zero mid-workout fatigue.',
+        col: '#06b6d4',
+        aura: 'radial-gradient(circle at 72% 50%, rgba(6,182,212,0.25) 0%, transparent 65%)',
+        bar: 'linear-gradient(90deg, #06b6d4, #3b82f6)',
+        pct: '52%', txt: 'BCAA 7G · ZERO FATIGUE'
+      },
+      {
+        eye: 'ELEMENT 03 / 04 · EXPLOSIVE STRENGTH OUTPUT',
+        title: '5G CREATINE<br>+ C4 IGNITION',
+        desc: 'Ultra-pure Creapure® monohydrate paired with CarnoSyn® pre-workout sparks maximum ATP power, heavier lifts, and intense muscle pumps.',
+        col: '#e11d48',
+        aura: 'radial-gradient(circle at 72% 50%, rgba(225,29,72,0.28) 0%, transparent 65%)',
+        bar: 'linear-gradient(90deg, #facc15, #e11d48)',
+        pct: '78%', txt: 'ATP +15% · HEAVY LIFT MODE'
+      },
+      {
+        eye: 'ELEMENT 04 / 04 · COMPLETE MICRONUTRIENTS',
+        title: '24 VITAMINS<br>+ OMEGA-3 ZMA',
+        desc: 'Athlete-dosed vitamins, deep-recovery ZMA, and Omega-3 fish oil softgels built to lock in immunity, joints, and deep athletic sleep.',
+        col: '#10b981',
+        aura: 'radial-gradient(circle at 72% 50%, rgba(16,185,129,0.24) 0%, transparent 65%)',
+        bar: 'linear-gradient(90deg, #10b981, #fbbf24)',
+        pct: '100%', txt: '100% COMPLETE ARSENAL'
+      }
+    ];
+
+    function setMatrixElement(idx, manualClick) {
+      currentElIdx = idx;
+      if (manualClick) activeElementLock = idx;
+      const cfg = MATRIX_ELEMENTS[idx];
+      const aura = document.getElementById('act3Aura');
+      const eye = document.getElementById('act3Eyebrow');
+      const title = document.getElementById('act3Title');
+      const desc = document.getElementById('act3Desc');
+      const bar = document.getElementById('act3ChargeBar');
+      const txt = document.getElementById('act3ChargeTxt');
+      const glow = document.getElementById('act3RingGlow');
+
+      if (aura) aura.style.background = cfg.aura;
+      if (glow) glow.style.background = `radial-gradient(circle, ${cfg.col}55, transparent 70%)`;
+      if (eye) { eye.style.color = cfg.col; eye.textContent = cfg.eye; }
+      if (title) title.innerHTML = cfg.title;
+      if (desc) desc.textContent = cfg.desc;
+      if (bar) { bar.style.width = cfg.pct; bar.style.background = cfg.bar; }
+      if (txt) { txt.textContent = cfg.txt; txt.style.color = cfg.col; }
+
+      document.querySelectorAll('.matrix-step-pill').forEach((p, i) => p.classList.toggle('on', i === idx));
+      [0, 1, 2, 3].forEach((i) => {
+        const el = document.getElementById(`mVis${i}`);
+        if (el) {
+          el.style.opacity = i === idx ? '1' : '0';
+          el.style.transform = i === idx ? 'scale(1)' : 'scale(0.92)';
         }
       });
     }
 
-    // 2.5 Brand Live Filter
-    function filterBrand(brandId) {
-      // Scroll to products
-      const pSec = document.getElementById('products');
-      if (pSec) pSec.scrollIntoView({ behavior: 'smooth' });
+    document.querySelectorAll('.matrix-step-pill').forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const idx = parseInt(pill.dataset.s, 10);
+        setMatrixElement(idx, true);
+      });
+    });
 
-      // Reset category pills active state
-      document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+    // =================== 3. SHOCKWAVE CANVAS & SCROLL CHOREOGRAPHY ===================
+    const shockCanvas = document.getElementById('act2ShockCanvas');
+    const shockCtx = shockCanvas ? shockCanvas.getContext('2d') : null;
+    if (shockCanvas) { shockCanvas.width = 1280; shockCanvas.height = 720; }
+    const sparks = Array.from({ length: 56 }, (_, i) => ({
+      a: (i / 56) * Math.PI * 2,
+      d: 90 + (i % 7) * 85,
+      s: 2 + (i % 3) * 1.3,
+      c: i % 3 === 0 ? '#fbbf24' : (i % 3 === 1 ? '#ff5a00' : '#22d3ee')
+    }));
 
-      const items = document.querySelectorAll('.product-item');
-      items.forEach(item => {
-        if (!brandId || item.getAttribute('data-brand') === brandId) {
-          item.style.display = 'flex';
-        } else {
-          item.style.display = 'none';
+    let ptrX = 0, ptrY = 0;
+    window.addEventListener('mousemove', (e) => {
+      ptrX = (e.clientX / window.innerWidth - 0.5) * 2;
+      ptrY = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    function animLoop(now) {
+      const tSec = now * 0.001;
+      const scrollY = window.scrollY;
+      const winH = window.innerHeight;
+
+      // Floating Nav State + Light Theme in Act 4
+      const topChrome = document.getElementById('topChrome');
+      const topNav = document.getElementById('topNav');
+      if (topChrome) topChrome.classList.toggle('scrolled', scrollY > 38);
+
+      const act4 = document.getElementById('act4');
+      if (act4 && topNav) {
+        const r4 = act4.getBoundingClientRect();
+        topNav.classList.toggle('light-ui', r4.top < 75 && r4.bottom > 80);
+      }
+
+      // Active Nav Tab highlight
+      const secIds = ['act1', 'act2', 'act3', 'act4', 'act5'];
+      let activeId = 'act1';
+      secIds.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= winH * 0.35) activeId = id;
+      });
+      document.querySelectorAll('.nav-tab').forEach((tab) => {
+        tab.classList.toggle('active', tab.dataset.sec === activeId);
+      });
+
+      // Act 1 gentle parallax
+      const heroImg = document.getElementById('act1HeroImg');
+      if (heroImg && scrollY < winH * 1.2) {
+        const mob = window.innerWidth < 640 ? 0 : 6;
+        heroImg.style.transform = `translateX(${mob}%) scale(1.04) translate3d(${-ptrX * 14}px, ${-ptrY * 9 - scrollY * 0.08}px, 0)`;
+      }
+
+      // Act 2 Pro Stack Tilt + Speed Streaks
+      const act2 = document.getElementById('act2');
+      if (act2) {
+        const r2 = act2.getBoundingClientRect();
+        if (r2.top < winH && r2.bottom > 0) {
+          const wt = document.getElementById('act2WheyTub');
+          const bj = document.getElementById('act2BcaaJar');
+          const cj = document.getElementById('act2CreatineJar');
+          if (wt) wt.style.transform = `rotateY(${ptrX * 16}deg) rotateX(${-ptrY * 10}deg)`;
+          if (bj) bj.style.transform = `translateY(${Math.sin(tSec * 2) * 8}px) rotateY(${18 + ptrX * 10}deg) rotateZ(-6deg)`;
+          if (cj) cj.style.transform = `translateY(${Math.cos(tSec * 2) * 8}px) rotateY(${-18 + ptrX * 10}deg) rotateZ(6deg)`;
+
+          if (shockCtx) {
+            shockCtx.clearRect(0, 0, 1280, 720);
+            sparks.forEach((sp) => {
+              const dist = ((sp.d + tSec * 180) % 600) + 110;
+              shockCtx.strokeStyle = sp.c;
+              shockCtx.globalAlpha = (1 - dist / 710) * 0.45;
+              shockCtx.lineWidth = sp.s * 0.55;
+              shockCtx.beginPath();
+              shockCtx.moveTo(640 + Math.cos(sp.a) * dist, 360 + Math.sin(sp.a) * dist);
+              shockCtx.lineTo(640 + Math.cos(sp.a) * (dist + 34), 360 + Math.sin(sp.a) * (dist + 34));
+              shockCtx.stroke();
+            });
+            shockCtx.globalAlpha = 1;
+          }
         }
+      }
+
+      // Act 3 Scroll-Synced 4-Element Lab Matrix
+      const track = document.getElementById('act3Track');
+      if (track && window.innerWidth > 980) {
+        const rt = track.getBoundingClientRect();
+        if (rt.top <= 0 && rt.bottom >= winH) {
+          const span = Math.max(1, track.offsetHeight - winH);
+          const p = Math.max(0, Math.min(0.999, -rt.top / span));
+          const elIdx = Math.min(3, Math.floor(p * 4));
+          if (activeElementLock === null && elIdx !== currentElIdx) {
+            setMatrixElement(elIdx, false);
+          }
+          const scoop = document.getElementById('mScoop0');
+          if (scoop && currentElIdx === 0) {
+            scoop.style.transform = `rotateZ(${-14 - Math.sin(tSec * 2.2) * 14}deg) translateY(${Math.sin(tSec * 2.2) * 10}px)`;
+          }
+        } else if (rt.top > winH * 0.5 || rt.bottom < 0) {
+          activeElementLock = null;
+        }
+      }
+
+      // Render Persistent Three.js 3D Supplement Objects
+      if (threeCtx) {
+        const { renderer, scene, camera, items3D, canvas } = threeCtx;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - winH);
+        const scrollNorm = scrollY / maxScroll;
+
+        // Dial canvas opacity slightly down over Act 4 catalog text & Act 5 dark cards so everything stays crisp
+        const inCatalog = activeId === 'act4' || activeId === 'act5';
+        canvas.style.opacity = inCatalog ? '0.26' : '0.92';
+
+        items3D.forEach((obj) => {
+          const m = obj.mesh;
+          m.rotation.x = obj.phase + tSec * obj.rx + ptrY * 0.4;
+          m.rotation.y = obj.phase + tSec * obj.ry + ptrX * 0.55;
+          m.rotation.z = tSec * obj.rz;
+
+          let boost = 0.85;
+          if (activeId === 'act3') {
+            if (currentElIdx === 1 && obj.kind === 'bcaa') boost = 1.45;
+            else if (currentElIdx === 2 && (obj.kind === 'creatine' || obj.kind === 'dumbbell')) boost = 1.45;
+            else if (currentElIdx === 3 && obj.kind === 'multi') boost = 1.5;
+          }
+          const xPos = obj.basePos.x * (activeId === 'act1' || activeId === 'act3' ? 0.65 : 1.0) +
+                       (activeId === 'act1' || activeId === 'act3' ? 1.85 : 0) +
+                       ptrX * 0.4 + Math.sin(tSec * 0.9 + obj.phase) * 0.18;
+          const yPos = obj.basePos.y - ptrY * 0.4 + Math.cos(tSec * 0.8 + obj.phase) * 0.18 + Math.sin(scrollNorm * 12 + obj.phase) * 0.25;
+          m.position.set(xPos, yPos, obj.basePos.z);
+          m.scale.setScalar((obj.kind === 'dumbbell' ? 0.55 : 0.86) * boost);
+        });
+        renderer.render(scene, camera);
+      }
+
+      requestAnimationFrame(animLoop);
+    }
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      requestAnimationFrame(animLoop);
+    }
+
+    // =================== 4. STORE DATA HYDRATION, FILTERS & ADMIN SYNC ===================
+    function getWaNumber() {
+      return (activeConfig.store && activeConfig.store.whatsapp_number) || '919876543210';
+    }
+
+    function buildWaLink(msg) {
+      return `https://wa.me/${getWaNumber()}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderBrandsGrid() {
+      const container = document.getElementById('brandsGrid');
+      if (!container || !activeConfig.brands) return;
+      container.innerHTML = activeConfig.brands.map((b) => `
+        <button type="button" class="brand-card ${activeBrandFilter === b.id ? 'active' : ''}" data-brand="${b.id}">
+          <div class="mono" style="font-size:9px;font-weight:800;color:#e11d48;letter-spacing:0.06em;">${b.country || 'GLOBAL'} · ${b.importer}</div>
+          <div style="font-size:15px;font-weight:800;color:#09090b;margin-top:4px;">${b.name}</div>
+          <div style="font-size:11.5px;color:#52525b;margin-top:3px;">${b.featured_product || b.badge}</div>
+        </button>
+      `).join('');
+
+      container.querySelectorAll('.brand-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const bid = btn.dataset.brand;
+          activeBrandFilter = activeBrandFilter === bid ? null : bid;
+          renderBrandsGrid();
+          renderProductsGrid();
+          document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        });
       });
     }
 
-    // 3. Live Product Search
-    function handleSearch(val) {
-      const q = val.toLowerCase().trim();
-      const items = document.querySelectorAll('.product-item');
-      items.forEach(item => {
-        const text = item.innerText.toLowerCase();
-        item.style.display = text.includes(q) ? 'flex' : 'none';
+    function renderProductsGrid() {
+      const container = document.getElementById('productsGrid');
+      if (!container) return;
+      const list = (activeConfig.products || []).filter((p) => {
+        if (activeBrandFilter && p.brand_id !== activeBrandFilter) return false;
+        if (activeCatFilter !== 'all' && p.category !== activeCatFilter) return false;
+        if (activeSearchQuery) {
+          const hay = `${p.title} ${p.brand_name} ${p.marathi_desc} ${p.tag}`.toLowerCase();
+          if (!hay.includes(activeSearchQuery)) return false;
+        }
+        return true;
       });
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div style="grid-column:1 / -1;text-align:center;padding:48px 20px;background:#fff;border:1px dashed #cbd5e1;border-radius:20px;">
+            <div class="display" style="font-size:24px;color:#09090b;">NO MATCHING SUPPLEMENTS FOUND</div>
+            <p style="font-size:13px;color:#64748b;margin-top:6px;">Clear your active brand, category, or search filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const PACK_THEME = {
+        'on-gold-standard': { bg: 'linear-gradient(135deg,#450a0a,#b91c1c,#7f1d1d)', border: '#fca5a5', label: 'GOLD STANDARD', sub: '24G WHEY ISOLATE' },
+        'muscletech-nitro-tech': { bg: 'linear-gradient(135deg,#09090b,#27272a,#18181b)', border: '#d4d4d8', label: 'NITRO-TECH', sub: 'WHEY PEPTIDES' },
+        'cellucor-c4': { bg: 'linear-gradient(135deg,#451a03,#ca8a04,#713f12)', border: '#fde047', label: 'C4 ORIGINAL', sub: 'PRE-WORKOUT' },
+        'scivation-xtend': { bg: 'linear-gradient(135deg,#083344,#0284c7,#0e7490)', border: '#67e8f9', label: 'XTEND 7G', sub: '2:1:1 BCAA' },
+        'fuel-one-alpha-max': { bg: 'linear-gradient(135deg,#431407,#ea580c,#9a3412)', border: '#fdba74', label: 'ALPHA MAX', sub: '26G LABDOOR WHEY' },
+        'venkys-albumen-plus': { bg: 'linear-gradient(135deg,#0c4a6e,#0369a1,#075985)', border: '#7dd3fc', label: 'ALBUMEN PLUS', sub: 'PURE EGG PROTEIN' },
+        'rcss-pro-antium': { bg: 'linear-gradient(135deg,#2e0219,#9f1239,#4c0519)', border: '#fda4af', label: 'PRO-ANTIUM', sub: '30G + 5G CREATINE' },
+        'gnc-pro-performance': { bg: 'linear-gradient(135deg,#3b0712,#be123c,#881337)', border: '#fecdd3', label: 'GNC 100% WHEY', sub: '24G DIGEZYME' },
+        'pintola-peanut-butter': { bg: 'linear-gradient(135deg,#451a03,#b45309,#78350f)', border: '#fcd34d', label: 'PINTOLA 1KG', sub: '30G PEANUT FUEL' },
+        'the-protein-co-creatine': { bg: 'linear-gradient(135deg,#271306,#9a3412,#431407)', border: '#fbbf24', label: 'CREAPURE®', sub: '5G MONOHYDRATE' },
+      };
+
+      function buildPackVisual(p) {
+        if (p.id === 'the-protein-co-isolate') {
+          return `<img src="./assets/tpc_whey_tub_3d.png" alt="${p.title}" style="max-height:155px;object-fit:contain;filter:drop-shadow(0 14px 20px rgba(0,0,0,0.22));">`;
+        }
+        if (p.id === 'athlete-stack') {
+          return `
+            <div style="display:flex;align-items:center;justify-content:center;">
+              <img src="./assets/tpc_whey_tub_3d.png" alt="Whey Tub" style="height:135px;object-fit:contain;margin-right:-16px;z-index:2;">
+              <img src="./assets/tpc_shaker_3d.png" alt="Free Shaker" style="height:112px;object-fit:contain;z-index:1;">
+            </div>
+          `;
+        }
+        const th = PACK_THEME[p.id] || { bg: 'linear-gradient(135deg,#18181b,#27272a)', border: '#fbbf24', label: p.brand_name.toUpperCase(), sub: 'AUTHENTIC STOCK' };
+        return `
+          <div class="jar-unit" style="width:136px;filter:drop-shadow(0 14px 20px rgba(0,0,0,0.24));">
+            <img src="./assets/tpc_blank_jar_3d.png" alt="${p.title}" style="width:100%;height:auto;">
+            <div class="jar-label" style="background:${th.bg};border:1px solid ${th.border};padding:6px;">
+              <div class="mono" style="font-size:6.5px;color:#fef3c7;font-weight:800;letter-spacing:0.06em;">${p.brand_name.toUpperCase()}</div>
+              <div class="display" style="font-size:13px;color:#ffffff;line-height:1.05;margin-top:2px;">${th.label}</div>
+              <div class="mono" style="font-size:6px;color:#e2e8f0;margin-top:3px;">${th.sub}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = list.map((p) => {
+        const inStock = p.in_stock !== false;
+        const waMsg = `Namaskar ${activeConfig.store?.name || 'The Protein Company'}, mala ${p.title} (${p.price}) order karaycha aahe.`;
+        const benefitsHtml = (p.benefits || []).slice(0, 2).map((b) => `<li style="margin-top:3px;">• ${b}</li>`).join('');
+        return `
+          <article class="product-card">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span class="mono" style="font-size:9.5px;font-weight:800;color:#e11d48;background:#ffe4e6;padding:3px 9px;border-radius:999px;">${p.tag || p.brand_name}</span>
+                <span class="mono" style="font-size:9.5px;color:#475569;">${p.importer_auth || ''}</span>
+              </div>
+              <div class="product-img-wrap">
+                ${buildPackVisual(p)}
+              </div>
+              <h4 style="font-size:16px;font-weight:800;color:#09090b;line-height:1.25;">${p.title}</h4>
+              <p style="font-size:12px;color:#52525b;margin-top:5px;">${p.marathi_desc || ''}</p>
+              <ul style="list-style:none;font-size:11px;color:#64748b;margin-top:8px;">${benefitsHtml}</ul>
+            </div>
+
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid #f1f5f9;">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;">
+                <div>
+                  <span class="display" style="font-size:26px;color:#09090b;">${p.price}</span>
+                  <span class="mono" style="font-size:12px;color:#94a3b8;text-decoration:line-through;margin-left:6px;">${p.mrp || ''}</span>
+                </div>
+                <span class="mono" style="font-size:10px;font-weight:800;color:#059669;background:#d1fae5;padding:3px 8px;border-radius:999px;">${p.saving || 'OFFER'}</span>
+              </div>
+              ${
+                inStock
+                  ? `<a href="${buildWaLink(waMsg)}" target="_blank" rel="noopener noreferrer" class="btn-order-card">Order on WhatsApp 💬</a>`
+                  : `<button type="button" disabled class="btn-order-card soldout">Sold Out / Restocking</button>`
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
-    // 4. Batch Code Verification Simulation
-    function runVerification() {
+    function applyConfigToDOM(cfg) {
+      activeConfig = cfg || FALLBACK_SITE_DATA;
+
+      // Announcement & Store Contact
+      if (activeConfig.announcement?.text) {
+        const el = document.getElementById('topNoticeText');
+        if (el) el.textContent = activeConfig.announcement.text;
+      }
+      if (activeConfig.hero_offer_tag) {
+        const ht = document.getElementById('heroOfferTag');
+        if (ht) ht.textContent = activeConfig.hero_offer_tag;
+      }
+      if (activeConfig.store) {
+        const s = activeConfig.store;
+        if (s.address) document.getElementById('storeAddressText').textContent = `📍 ${s.address}`;
+        if (s.timings) document.getElementById('storeTimingsText').textContent = `⏰ ${s.timings}`;
+        if (s.phone) {
+          const callBtn = document.getElementById('storeCallBtn');
+          if (callBtn) {
+            callBtn.href = `tel:${s.phone.replace(/\s+/g, '')}`;
+            callBtn.textContent = `Call: ${s.phone}`;
+          }
+        }
+        // Rewrite WhatsApp links to latest configured store number
+        document.querySelectorAll('a[href^="https://wa.me/"]').forEach((a) => {
+          try {
+            const url = new URL(a.href);
+            const txt = url.searchParams.get('text') || 'Namaskar The Protein Company!';
+            a.href = buildWaLink(txt);
+          } catch (e) {}
+        });
+      }
+
+      // Pro Athlete Stack Card
+      if (activeConfig.athlete_stack) {
+        const st = activeConfig.athlete_stack;
+        if (st.title) document.getElementById('stackTitle').textContent = st.title;
+        if (st.tagline) document.getElementById('stackTagline').textContent = st.tagline;
+        if (st.price) document.getElementById('stackPrice').textContent = st.price;
+        if (st.mrp) document.getElementById('stackMrp').textContent = st.mrp;
+        if (st.saving) document.getElementById('stackSaving').textContent = st.saving;
+        if (Array.isArray(st.benefits)) {
+          document.getElementById('stackBenefits').innerHTML = st.benefits.map((b) => `<li>✓ ${b}</li>`).join('');
+        }
+        const stBtn = document.getElementById('stackOrderBtn');
+        if (stBtn) stBtn.href = buildWaLink(`Namaskar, mala ${st.title} (${st.price}) book karaycha aahe.`);
+      }
+
+      renderBrandsGrid();
+      renderProductsGrid();
+    }
+
+    async function loadStoreConfig() {
+      let cfg = null;
+      const cached = localStorage.getItem('tpc_site_data');
+      if (cached) {
+        try { cfg = JSON.parse(cached); } catch (e) {}
+      }
+      if (!cfg) {
+        try {
+          const res = await fetch('./site_data.json?v=' + Date.now());
+          if (res.ok) cfg = await res.json();
+        } catch (e) {}
+      }
+      applyConfigToDOM(cfg || FALLBACK_SITE_DATA);
+    }
+
+    // Filter Controls & Store Tools
+    document.querySelectorAll('#categoryPills .cat-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#categoryPills .cat-pill').forEach((x) => x.classList.remove('active'));
+        btn.classList.add('active');
+        activeCatFilter = btn.dataset.cat;
+        renderProductsGrid();
+      });
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      activeBrandFilter = null;
+      activeCatFilter = 'all';
+      activeSearchQuery = '';
+      document.getElementById('productSearchInput').value = '';
+      document.querySelectorAll('#categoryPills .cat-pill').forEach((x, idx) => x.classList.toggle('active', idx === 0));
+      renderBrandsGrid();
+      renderProductsGrid();
+    });
+
+    document.getElementById('productSearchInput').addEventListener('input', (e) => {
+      activeSearchQuery = e.target.value.toLowerCase().trim();
+      renderProductsGrid();
+    });
+
+    document.getElementById('verifyBtn').addEventListener('click', () => {
       const btn = document.getElementById('verifyBtn');
       const res = document.getElementById('verifyResult');
-      btn.textContent = "पडताळत आहे...";
+      btn.textContent = 'Checking...';
       btn.disabled = true;
       setTimeout(() => {
-        btn.textContent = "तपासा (Verified)";
+        btn.textContent = 'Verified ✓';
         btn.disabled = false;
-        res.classList.remove('hidden');
-      }, 450);
-    }
+        res.style.display = 'block';
+      }, 320);
+    });
 
-    // 5. VIP Signup Handler
-    function handleVipSignup(e) {
+    document.getElementById('vipForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const phone = document.getElementById('vipPhoneInput').value.trim();
       if (!phone) return;
-
-      const message = `Namaskar The Protein Company,\nMi VIP Club join kela aahe (Phone: ${phone}).\nKrupaya maza 7% OFF Welcome Coupon Code 'POWERVIP7' apply karun discount dya!`;
-      const waUrl = `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
-      window.open(waUrl, '_blank');
-    }
-
-    // 6. Dynamic Client Data Binding from site_data.json & localStorage
-    async function loadSiteConfig() {
-      try {
-        let cfg = null;
-        // Priority 1: Instant local preview saved by Store Owner via Admin Portal
-        const cached = localStorage.getItem('tpc_site_data');
-        if (cached) {
-          try { cfg = JSON.parse(cached); } catch(e) {}
-        }
-        // Priority 2: Fetch production site_data.json
-        if (!cfg) {
-          const res = await fetch('./site_data.json?v=' + Date.now());
-          if (res.ok) cfg = await res.json();
-        }
-        if (!cfg) return;
-        
-        // Announcement text
-        if (cfg.announcement && cfg.announcement.text) {
-          const el = document.getElementById('topNoticeText');
-          if (el) el.textContent = cfg.announcement.text;
-        }
-
-        // WhatsApp Phone Updates
-        if (cfg.store && cfg.store.whatsapp_number) {
-          document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link => {
-            try {
-              const url = new URL(link.href);
-              const text = url.searchParams.get('text') || '';
-              link.href = `https://wa.me/${cfg.store.whatsapp_number}?text=${encodeURIComponent(text)}`;
-            } catch(e) {}
-          });
-        }
-
-        // Product Prices & Savings
-        if (cfg.products && Array.isArray(cfg.products)) {
-          cfg.products.forEach(p => {
-            const pr = document.getElementById(`prod-price-${p.id}`);
-            if (pr && p.price) pr.textContent = p.price;
-            const mr = document.getElementById(`prod-mrp-${p.id}`);
-            if (mr && p.mrp) mr.textContent = p.mrp;
-            const sv = document.getElementById(`prod-saving-${p.id}`);
-            if (sv && p.saving) sv.textContent = p.saving;
-          });
-        }
-      } catch (err) {
-        console.log("Using static data fallback:", err);
-      }
-    }
-
-    // Initialize on DOM load
-    window.addEventListener('DOMContentLoaded', () => {
-      startCountdown();
-      loadSiteConfig();
+      const msg = `Namaskar ${activeConfig.store?.name || 'The Protein Company'},\nMi VIP Club join kela aahe (Phone: ${phone}).\nKrupaya maza 7% OFF Coupon Code 'PROTEINVIP7' apply kara!`;
+      window.open(buildWaLink(msg), '_blank');
     });
+
+    // Countdown Timer
+    (function startCountdown() {
+      const el = document.getElementById('countdownTimer');
+      let secs = 6 * 3600 + 46 * 60 + 35;
+      setInterval(() => {
+        secs = secs <= 0 ? 24 * 3600 : secs - 1;
+        const h = String(Math.floor(secs / 3600)).padStart(2, '0');
+        const m = String(Math.floor((secs % 3600) / 60)).padStart(2, '0');
+        const s = String(secs % 60).padStart(2, '0');
+        if (el) el.textContent = `${h}h ${m}m ${s}s`;
+      }, 1000);
+    })();
+
+    window.addEventListener('DOMContentLoaded', loadStoreConfig);
   </script>
 </body>
 </html>
